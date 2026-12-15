@@ -1,0 +1,172 @@
+# Fixtures for rules/apps.toml.
+
+[[case]]
+name = "jenkins"
+status = 403
+headers = [["Server", "Jetty(10.0.20)"], ["X-Jenkins", "2.440.1"], ["X-Hudson", "1.395"], ["X-Jenkins-Session", "abc"], ["Set-Cookie", "JSESSIONID.1a2b3c4d=node0abc.node0; Path=/; HttpOnly"]]
+body = '''<html><head><meta http-equiv="refresh" content="1;url=/login?from=%2F"/></head><body>Authentication required</body></html>'''
+expect = ["Jenkins=2.440.1", "Jetty=10.0.20", "Java"]
+[[case.path]]
+path = "/login"
+status = 200
+headers = [["Server", "Jetty(10.0.20)"], ["X-Jenkins", "2.440.1"]]
+body = '''<!DOCTYPE html><html><head><title>Sign in [Jenkins]</title></head><body><form method="post" name="login" action="j_spring_security_check"><input type="password" name="j_password"></form></body></html>'''
+
+[[case]]
+name = "grafana"
+headers = [["Set-Cookie", "grafana_session=abc; Path=/; HttpOnly; SameSite=Lax"]]
+body = '''<!DOCTYPE html><html><head><title>Grafana</title></head><body><script nonce="">window.grafanaBootData = {"settings":{"buildInfo":{"hideVersion":false,"version":"10.3.3","commit":"abc"}}};</script></body></html>'''
+expect = ["Grafana=10.3.3"]
+
+[[case]]
+name = "kibana"
+headers = [["Kbn-Name", "kibana"], ["Kbn-Version", "8.12.2"]]
+body = '''<!DOCTYPE html><html><head><title>Elastic</title></head><body><kbn-injected-metadata data="{}"></kbn-injected-metadata></body></html>'''
+expect = ["Kibana=8.12.2"]
+
+[[case]]
+name = "elasticsearch"
+headers = [["Content-Type", "application/json"]]
+body = '''{
+  "name" : "node-1",
+  "cluster_name" : "inventory",
+  "version" : {
+    "number" : "8.12.2",
+    "build_flavor" : "default"
+  },
+  "tagline" : "You Know, for Search"
+}'''
+expect = ["Elasticsearch=8.12.2"]
+
+[[case]]
+name = "phpmyadmin"
+headers = [["Set-Cookie", "phpMyAdmin=abc; path=/phpmyadmin/; HttpOnly"], ["Set-Cookie", "pma_lang=en; path=/phpmyadmin/; HttpOnly"]]
+body = '''<!DOCTYPE HTML><html><head><title>phpMyAdmin</title></head></html>'''
+expect = ["phpMyAdmin", "PHP"]
+
+[[case]]
+name = "adminer"
+body = '''<!DOCTYPE html><html><head><title>Login - Adminer</title></head><body><h1><a href="https://www.adminer.org/" id="h1">Adminer</a> <span class="version">4.8.1</span></h1></body></html>'''
+expect = ["Adminer=4.8.1", "PHP"]
+
+[[case]]
+name = "gitlab"
+status = 302
+headers = [["Location", "/users/sign_in"], ["Set-Cookie", "_gitlab_session=abc; path=/; HttpOnly"]]
+body = '''<html><body>You are being <a href="/users/sign_in">redirected</a>.</body></html>'''
+expect = ["GitLab", "Ruby-on-Rails"]
+[[case.path]]
+path = "/users/sign_in"
+body = '''<html><head><meta property="og:site_name" content="GitLab"><script>gon.gitlab_url="http://127.0.0.1";</script></head></html>'''
+
+[[case]]
+name = "gitea"
+headers = [["Set-Cookie", "i_like_gitea=abc; Path=/; HttpOnly; SameSite=Lax"]]
+body = '''<html><body><footer><div class="left-links">Powered by Gitea Version: 1.21.7 Page: 3ms</div></footer></body></html>'''
+expect = ["Gitea=1.21.7"]
+
+[[case]]
+name = "roundcube"
+headers = [["Set-Cookie", "roundcube_sessid=abc; path=/; HttpOnly"]]
+body = '''<html><head><title>Roundcube Webmail :: Welcome to Roundcube Webmail</title><script>var rcmail = new rcube_webmail();
+rcmail.set_env({"task":"login"});</script></head></html>'''
+expect = ["Roundcube", "PHP"]
+
+[[case]]
+name = "nextcloud"
+headers = [["Set-Cookie", "nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=strict"]]
+body = '''<html><head><title>Login – Nextcloud</title></head></html>'''
+expect = ["Nextcloud", "PHP"]
+
+[[case]]
+name = "keycloak"
+headers = [["Set-Cookie", "AUTH_SESSION_ID=abc; Path=/realms/master/; HttpOnly"], ["Set-Cookie", "KC_RESTART=def; Path=/realms/master/; HttpOnly"]]
+body = '''<html><head><link href="/resources/abc12/login/keycloak/css/login.css" rel="stylesheet" /></head></html>'''
+expect = ["Keycloak", "Java"]
+
+[[case]]
+name = "sonarqube"
+body = '''<!DOCTYPE html><html><head><title>SonarQube</title></head></html>'''
+expect = ["SonarQube"]
+
+[[case]]
+name = "prometheus"
+body = '''<!doctype html><html><head><title>Prometheus Time Series Collection and Processing Server</title></head></html>'''
+expect = ["Prometheus"]
+
+[[case]]
+name = "zabbix"
+headers = [["Set-Cookie", "zbx_session=abc; path=/; HttpOnly"]]
+body = '''<html><head><title>example: Zabbix</title></head></html>'''
+expect = ["Zabbix", "PHP"]
+
+[[case]]
+name = "nagios"
+status = 401
+headers = [["WWW-Authenticate", 'Basic realm="Nagios Access"']]
+body = ""
+expect = ["Nagios", "WWW-Authenticate~Nagios Access"]
+
+[[case]]
+name = "webmin"
+headers = [["Server", "MiniServ/2.105"]]
+body = '''<html><head><title>Login to Webmin</title></head></html>'''
+expect = ["Webmin=2.105", "Perl"]
+
+[[case]]
+name = "cpanel"
+headers = [["Server", "cpsrvd/11.118.0.15"]]
+body = '''<html><head><title>cPanel Login</title></head></html>'''
+expect = ["cPanel=11.118.0.15"]
+
+[[case]]
+name = "plesk"
+headers = [["X-Powered-By", "PleskLin"]]
+body = ""
+expect = ["Plesk~Lin"]
+
+[[case]]
+name = "rabbitmq"
+body = '''<!DOCTYPE html><html><head><title>RabbitMQ Management</title></head></html>'''
+expect = ["RabbitMQ"]
+
+[[case]]
+name = "minio"
+status = 403
+headers = [["Server", "MinIO"]]
+body = '''<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code></Error>'''
+expect = ["MinIO"]
+
+[[case]]
+name = "docker-registry"
+headers = [["Docker-Distribution-Api-Version", "registry/2.0"]]
+body = "{}"
+expect = ["Docker-Registry~registry/2.0"]
+
+[[case]]
+name = "swagger"
+body = '''<!DOCTYPE html><html><head><title>Swagger UI</title><script src="https://unpkg.com/swagger-ui-dist@5.11.8/swagger-ui-bundle.js"></script></head></html>'''
+expect = ["Swagger-UI=5.11.8"]
+
+[[case]]
+name = "jupyter"
+body = '''<!DOCTYPE HTML><html><head><title>JupyterLab</title><script id="jupyter-config-data" type="application/json">{}</script></head></html>'''
+expect = ["Jupyter", "Python"]
+
+[[case]]
+name = "solr"
+body = '''<!DOCTYPE html><html ng-app="solrAdminApp"><head><title>Solr Admin</title></head></html>'''
+expect = ["Apache-Solr", "Java", "AngularJS"]
+
+[[case]]
+name = "owa"
+status = 302
+headers = [["X-OWA-Version", "15.2.1258.12"], ["Location", "/owa/auth/logon.aspx?url=https%3a%2f%2fmail%2fowa%2f"]]
+body = ""
+expect = ["Outlook-Web-App=15.2.1258.12", "ASP.NET"]
+
+[[case]]
+name = "sharepoint"
+headers = [["MicrosoftSharePointTeamServices", "16.0.0.10337"], ["SPRequestGuid", "abc"]]
+body = ""
+expect = ["SharePoint=16.0.0.10337", "ASP.NET"]

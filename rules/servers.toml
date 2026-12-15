@@ -1,0 +1,426 @@
+# Web servers, application servers, proxies and caches, mostly from the
+# Server header each one sends by default and from its stock error and
+# welcome pages. Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "nginx"
+category = "Web servers"
+description = "nginx HTTP server and reverse proxy."
+website = "https://nginx.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*nginx(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<hr><center>nginx(?:/([\d.]+))?</center>'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^Welcome to nginx!$'
+
+[[plugin]]
+name = "Apache"
+category = "Web servers"
+description = "Apache HTTP Server."
+website = "https://httpd.apache.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Apache(?:/([\d.]+))?(?:\s+\(([^)]+)\))?(?:\s|$)'
+version = "$1"
+string = "$2"
+[[plugin.match]]
+in = "body"
+regex = '<address>Apache(?:/([\d.]+))?(?: \([^)]*\))?[^<]* Server at '
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^Apache2 \w+ Default Page'
+
+[[plugin]]
+name = "Microsoft-IIS"
+category = "Web servers"
+description = "Microsoft Internet Information Services."
+website = "https://www.iis.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Microsoft-IIS(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^IIS Windows Server$|^IIS\d* '
+
+[[plugin]]
+name = "LiteSpeed"
+category = "Web servers"
+description = "LiteSpeed Web Server or OpenLiteSpeed."
+website = "https://www.litespeedtech.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*(?:Open)?LiteSpeed(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-LiteSpeed-Cache"
+string = "cache"
+[[plugin.match]]
+in = "header"
+name = "X-Turbo-Charged-By"
+regex = '(?i)LiteSpeed'
+
+[[plugin]]
+name = "Caddy"
+category = "Web servers"
+description = "Caddy web server."
+website = "https://caddyserver.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*Caddy\b'
+
+[[plugin]]
+name = "OpenResty"
+category = "Web servers"
+description = "OpenResty, nginx bundled with LuaJIT."
+website = "https://openresty.org/"
+implies = ["nginx"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*openresty(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<hr><center>openresty(?:/([\d.]+))?</center>'
+version = "$1"
+
+[[plugin]]
+name = "Tengine"
+category = "Web servers"
+description = "Tengine, Alibaba's nginx fork."
+website = "https://tengine.taobao.org/"
+implies = ["nginx"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*Tengine(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "lighttpd"
+category = "Web servers"
+description = "lighttpd web server."
+website = "https://www.lighttpd.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*lighttpd(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Apache-Tomcat"
+category = "Application servers"
+description = "Apache Tomcat servlet container."
+website = "https://tomcat.apache.org/"
+implies = ["Java"]
+[[plugin.match]]
+in = "body"
+regex = '<h3>Apache Tomcat/([\d.]+[\w.-]*)</h3>'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^Apache Tomcat/([\d.]+[\w.-]*)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Apache-Coyote(?:/([\d.]+))?'
+string = "Coyote"
+certainty = 75
+[[plugin.match]]
+in = "favicon"
+mmh3 = -297069493
+md5 = "4644f2d45601037b8423d45e13194c93"
+string = "favicon"
+
+[[plugin]]
+name = "Jetty"
+category = "Application servers"
+description = "Eclipse Jetty web server and servlet container."
+website = "https://jetty.org/"
+implies = ["Java"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*Jetty(?:\(([^)]+)\))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = 'Powered by Jetty://\s*([\d.]+[\w.-]*)?'
+version = "$1"
+
+[[plugin]]
+name = "Gunicorn"
+category = "Application servers"
+description = "Gunicorn, a Python WSGI HTTP server."
+website = "https://gunicorn.org/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*gunicorn(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Uvicorn"
+category = "Application servers"
+description = "Uvicorn, a Python ASGI server."
+website = "https://www.uvicorn.org/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*uvicorn\b'
+
+[[plugin]]
+name = "Werkzeug"
+category = "Application servers"
+description = "Werkzeug's development server, as used by Flask's `flask run`."
+website = "https://werkzeug.palletsprojects.com/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Werkzeug/([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Kestrel"
+category = "Application servers"
+description = "Kestrel, the ASP.NET Core web server."
+website = "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Kestrel\b'
+
+[[plugin]]
+name = "Envoy"
+category = "Reverse proxies"
+description = "Envoy proxy."
+website = "https://www.envoyproxy.io/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*envoy\b'
+[[plugin.match]]
+in = "header"
+name = "X-Envoy-Upstream-Service-Time"
+
+[[plugin]]
+name = "Varnish"
+category = "Caches"
+description = "Varnish HTTP cache."
+website = "https://varnish-cache.org/"
+[[plugin.match]]
+in = "header"
+name = "X-Varnish"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '(?i)\bvarnish\b(?:\s*\(Varnish/([\d.]+)\))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<p>Varnish cache server</p>'
+
+[[plugin]]
+name = "Squid"
+category = "Caches"
+description = "Squid caching proxy."
+website = "https://www.squid-cache.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*squid(?:/([\d.]+\S*))?'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Squid-Error"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '\(squid(?:/([\d.]+\S*))?\)'
+version = "$1"
+
+[[plugin]]
+name = "HAProxy"
+category = "Load balancers"
+description = "HAProxy, from its stock error pages."
+website = "https://www.haproxy.org/"
+[[plugin.match]]
+in = "body"
+regex = '(?s)<h1>50[34] [^<]+</h1>\s*No server is available to handle this request\.'
+certainty = 75
+
+[[plugin]]
+name = "Cowboy"
+category = "Web servers"
+description = "Cowboy, the Erlang/OTP HTTP server."
+website = "https://ninenines.eu/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Cowboy\b'
+
+[[plugin]]
+name = "Microsoft-HTTPAPI"
+category = "Web servers"
+description = "The Windows HTTP.sys kernel driver, answering before IIS or a service does."
+website = "https://learn.microsoft.com/windows/win32/http/http-api-start-page"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Microsoft-HTTPAPI(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Amazon-S3"
+category = "Hosting"
+description = "Amazon S3 object storage, serving a bucket or a static website."
+website = "https://aws.amazon.com/s3/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*AmazonS3\b'
+[[plugin.match]]
+in = "header"
+name = "X-Amz-Bucket-Region"
+regex = '^\s*(\S+)'
+string = "$1"
+
+[[plugin]]
+name = "Google-Frontend"
+category = "Hosting"
+description = "Google's front end for App Engine, Cloud Run and Cloud Functions."
+website = "https://cloud.google.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Google Frontend\b'
+
+[[plugin]]
+name = "Apache-Traffic-Server"
+category = "Caches"
+description = "Apache Traffic Server caching proxy."
+website = "https://trafficserver.apache.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*ATS(?:/([\d.]+))?$'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = 'ApacheTrafficServer(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Phusion-Passenger"
+category = "Application servers"
+description = "Phusion Passenger application server."
+website = "https://www.phusionpassenger.com/"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = 'Phusion Passenger(?:\(R\))?(?: \([^)]*\))?\s*([\d.]+)?'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = 'Phusion_Passenger/([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "TornadoServer"
+category = "Application servers"
+description = "Tornado, a Python web framework and server."
+website = "https://www.tornadoweb.org/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*TornadoServer(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "CherryPy"
+category = "Application servers"
+description = "CherryPy, a Python web framework with its own server."
+website = "https://cherrypy.dev/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*CherryPy(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Waitress"
+category = "Application servers"
+description = "Waitress, a Python WSGI server."
+website = "https://docs.pylonsproject.org/projects/waitress/"
+implies = ["Python"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*waitress\b'
+
+[[plugin]]
+name = "WEBrick"
+category = "Application servers"
+description = "WEBrick, Ruby's simple HTTP server."
+website = "https://github.com/ruby/webrick"
+implies = ["Ruby"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*WEBrick(?:/([\d.]+))?'
+version = "$1"
+
+[[plugin]]
+name = "Thin"
+category = "Application servers"
+description = "Thin, a Ruby web server."
+website = "https://github.com/macournoyer/thin"
+implies = ["Ruby"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*thin(?:\s+([\d.]+))?\b'
+version = "$1"
+
+[[plugin]]
+name = "OpenSSL"
+category = "Libraries"
+description = "OpenSSL, when the Server header lists it."
+website = "https://www.openssl.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = 'OpenSSL/([\d.]+\w*)'
+version = "$1"
+
+[[plugin]]
+name = "Edgecast"
+category = "CDN"
+description = "Edgecast (Verizon/Edgio) CDN."
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*(?:ECS|ECAcc|ECD) \(([^)]+)\)'
+string = "$1"

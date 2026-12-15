@@ -1,0 +1,68 @@
+# Fixtures for rules/security.toml.
+
+[[case]]
+name = "security-headers"
+headers = [
+  ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
+  ["Content-Security-Policy", "default-src 'self'"],
+  ["Content-Security-Policy-Report-Only", "script-src 'self'; report-uri /csp"],
+  ["X-Frame-Options", "DENY"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-XSS-Protection", "0"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["Permissions-Policy", "geolocation=()"],
+  ["Cross-Origin-Opener-Policy", "same-origin"],
+  ["Cross-Origin-Embedder-Policy", "require-corp"],
+  ["Cross-Origin-Resource-Policy", "same-site"],
+  ["Access-Control-Allow-Origin", "*"],
+]
+body = "<html><head><title>Locked down</title></head></html>"
+expect = [
+  "Strict-Transport-Security~max-age=31536000", "Content-Security-Policy",
+  "Content-Security-Policy-Report-Only", "X-Frame-Options~DENY", "X-Content-Type-Options~nosniff",
+  "X-XSS-Protection~0", "Referrer-Policy~strict-origin-when-cross-origin", "Permissions-Policy",
+  "Cross-Origin-Opener-Policy~same-origin", "Cross-Origin-Embedder-Policy~require-corp",
+  "Cross-Origin-Resource-Policy~same-site", "Access-Control-Allow-Origin~*",
+]
+reject = ["Missing-Header", "Version-Disclosure"]
+
+[[case]]
+name = "security-missing"
+headers = [
+  ["Server", "Apache/2.4.58 (Unix) OpenSSL/3.0.13"],
+  ["X-Powered-By", "PHP/8.2.12"],
+  ["X-AspNet-Version", "4.0.30319"],
+  ["X-AspNetMvc-Version", "5.2"],
+  ["Set-Cookie", "session=1; Path=/"],
+]
+body = '''<html><head><meta name="referrer" content="no-referrer"></head></html>'''
+expect = [
+  "Missing-Header~Content-Security-Policy", "Missing-Header~X-Frame-Options",
+  "Missing-Header~X-Content-Type-Options", "Version-Disclosure~Apache/2.4.58",
+  "Version-Disclosure~OpenSSL/3.0.13", "Version-Disclosure~PHP/8.2.12",
+  "Version-Disclosure~X-AspNet-Version: 4.0.30319", "Version-Disclosure~X-AspNetMvc-Version: 5.2",
+  "Cookie-Without-HttpOnly~session", "Cookie-Without-SameSite~session", "Referrer-Policy~no-referrer",
+]
+reject = ["Cookie-Without-Secure", "Strict-Transport-Security"]
+
+[[case]]
+name = "security-https"
+https = true
+headers = [["Set-Cookie", "token=x; Path=/; HttpOnly; SameSite=Lax"]]
+body = '''<html><head><script src="http://cdn.example.test/lib.js"></script><link rel="stylesheet" href="http://cdn.example.test/site.css"><meta http-equiv="Content-Security-Policy" content="default-src 'self'"></head></html>'''
+expect = [
+  "Missing-Header~Strict-Transport-Security", "Cookie-Without-Secure~token",
+  "Mixed-Content~http://cdn.example.test/lib.js", "Mixed-Content~http://cdn.example.test/site.css",
+  "Content-Security-Policy",
+]
+reject = ["Cookie-Without-HttpOnly", "Cookie-Without-SameSite"]
+
+[[case]]
+name = "security-txt"
+aggression = 4
+body = "<html><head><title>Has a security.txt</title></head></html>"
+expect = ["Security-Txt~mailto:security@example.test"]
+[[case.path]]
+path = "/.well-known/security.txt"
+headers = [["Content-Type", "text/plain"]]
+body = "Contact: mailto:security@example.test\nExpires: 2027-12-31T23:00:00.000Z\n"

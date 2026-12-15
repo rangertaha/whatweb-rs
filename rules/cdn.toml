@@ -1,0 +1,440 @@
+# CDNs, WAFs, load balancers and hosting platforms, from the headers and
+# cookies their documentation describes. Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "Cloudflare"
+category = "CDN"
+description = "Cloudflare CDN and WAF."
+website = "https://www.cloudflare.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*cloudflare\b'
+[[plugin.match]]
+in = "header"
+name = "CF-RAY"
+regex = '-([A-Z]{3})\s*$'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "CF-Cache-Status"
+[[plugin.match]]
+in = "cookie"
+name = "__cf_bm"
+[[plugin.match]]
+in = "cookie"
+name = "__cflb"
+[[plugin.match]]
+in = "cookie"
+name = "cf_clearance"
+
+[[plugin]]
+name = "Akamai"
+category = "CDN"
+description = "Akamai CDN and Bot Manager."
+website = "https://www.akamai.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*AkamaiGHost\b|^\s*AkamaiNetStorage\b'
+[[plugin.match]]
+in = "header"
+name = "X-Akamai-Transformed"
+[[plugin.match]]
+in = "header"
+name = "Akamai-GRN"
+[[plugin.match]]
+in = "cookie"
+name = "ak_bmsc"
+string = "Bot Manager"
+[[plugin.match]]
+in = "cookie"
+name = "bm_sz"
+string = "Bot Manager"
+
+[[plugin]]
+name = "Fastly"
+category = "CDN"
+description = "Fastly CDN."
+website = "https://www.fastly.com/"
+[[plugin.match]]
+in = "header"
+name = "X-Fastly-Request-ID"
+[[plugin.match]]
+in = "header"
+name = "Fastly-Debug-Digest"
+[[plugin.match]]
+in = "header"
+name = "X-Served-By"
+regex = '\bcache-[a-z0-9]+-[A-Z]{3}\b'
+certainty = 75
+
+[[plugin]]
+name = "Amazon-CloudFront"
+category = "CDN"
+description = "Amazon CloudFront."
+website = "https://aws.amazon.com/cloudfront/"
+[[plugin.match]]
+in = "header"
+name = "X-Amz-Cf-Id"
+[[plugin.match]]
+in = "header"
+name = "X-Amz-Cf-Pop"
+regex = '^\s*(\S+)'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '\(CloudFront\)'
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*CloudFront\b'
+
+[[plugin]]
+name = "Sucuri"
+category = "WAF"
+description = "Sucuri website firewall."
+website = "https://sucuri.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*Sucuri/Cloudproxy'
+[[plugin.match]]
+in = "header"
+name = "X-Sucuri-ID"
+[[plugin.match]]
+in = "header"
+name = "X-Sucuri-Cache"
+
+[[plugin]]
+name = "Imperva"
+category = "WAF"
+description = "Imperva Cloud WAF (Incapsula)."
+website = "https://www.imperva.com/"
+[[plugin.match]]
+in = "header"
+name = "X-Iinfo"
+[[plugin.match]]
+in = "header"
+name = "X-CDN"
+regex = '(?i)\b(?:Incapsula|Imperva)\b'
+[[plugin.match]]
+in = "cookie"
+name = "incap_ses_*"
+[[plugin.match]]
+in = "cookie"
+name = "visid_incap_*"
+
+[[plugin]]
+name = "Azure-Front-Door"
+category = "CDN"
+description = "Azure Front Door and Azure CDN."
+website = "https://azure.microsoft.com/products/frontdoor"
+[[plugin.match]]
+in = "header"
+name = "X-Azure-Ref"
+
+[[plugin]]
+name = "Azure-App-Service"
+category = "Hosting"
+description = "Azure App Service, from its instance affinity cookie."
+website = "https://azure.microsoft.com/products/app-service"
+[[plugin.match]]
+in = "cookie"
+name = "ARRAffinity"
+[[plugin.match]]
+in = "cookie"
+name = "ARRAffinitySameSite"
+
+[[plugin]]
+name = "Google-Cloud"
+category = "Hosting"
+description = "Google Cloud load balancing or hosting."
+website = "https://cloud.google.com/"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '^\s*1\.1 google\b'
+[[plugin.match]]
+in = "header"
+name = "X-Cloud-Trace-Context"
+certainty = 75
+
+[[plugin]]
+name = "Amazon-ELB"
+category = "Load balancers"
+description = "AWS Elastic Load Balancing, from its stickiness cookies."
+website = "https://aws.amazon.com/elasticloadbalancing/"
+[[plugin.match]]
+in = "cookie"
+name = "AWSALB"
+string = "ALB"
+[[plugin.match]]
+in = "cookie"
+name = "AWSALBCORS"
+string = "ALB"
+[[plugin.match]]
+in = "cookie"
+name = "AWSELB"
+string = "Classic"
+
+[[plugin]]
+name = "F5-BIG-IP"
+category = "Load balancers"
+description = "F5 BIG-IP, from its persistence cookie or Server header."
+website = "https://www.f5.com/products/big-ip-services"
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*(BIGipServer[^=]*)='
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*BigIP\b'
+
+[[plugin]]
+name = "Barracuda"
+category = "WAF"
+description = "Barracuda Web Application Firewall."
+website = "https://www.barracuda.com/products/application-protection"
+[[plugin.match]]
+in = "cookie"
+name = "barra_counter_session"
+[[plugin.match]]
+in = "cookie"
+name = "BNI__BARRACUDA_LB_COOKIE"
+
+[[plugin]]
+name = "KeyCDN"
+category = "CDN"
+description = "KeyCDN."
+website = "https://www.keycdn.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*keycdn-engine\b'
+
+[[plugin]]
+name = "BunnyCDN"
+category = "CDN"
+description = "bunny.net CDN."
+website = "https://bunny.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*BunnyCDN-'
+[[plugin.match]]
+in = "header"
+name = "CDN-PullZone"
+
+[[plugin]]
+name = "jsDelivr"
+category = "CDN"
+description = "Files loaded from the jsDelivr CDN."
+website = "https://www.jsdelivr.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)//cdn\.jsdelivr\.net/'
+[[plugin.match]]
+in = "link"
+regex = '(?i)//cdn\.jsdelivr\.net/'
+
+[[plugin]]
+name = "cdnjs"
+category = "CDN"
+description = "Files loaded from cdnjs."
+website = "https://cdnjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)//cdnjs\.cloudflare\.com/'
+[[plugin.match]]
+in = "link"
+regex = '(?i)//cdnjs\.cloudflare\.com/'
+
+[[plugin]]
+name = "unpkg"
+category = "CDN"
+description = "Files loaded from unpkg."
+website = "https://unpkg.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)//unpkg\.com/'
+[[plugin.match]]
+in = "link"
+regex = '(?i)//unpkg\.com/'
+
+[[plugin]]
+name = "Google-Hosted-Libraries"
+category = "CDN"
+description = "Files loaded from Google's hosted libraries."
+website = "https://developers.google.com/speed/libraries"
+[[plugin.match]]
+in = "script"
+regex = '(?i)//ajax\.googleapis\.com/ajax/libs/'
+
+[[plugin]]
+name = "Netlify"
+category = "Hosting"
+description = "Netlify."
+website = "https://www.netlify.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Netlify\b'
+[[plugin.match]]
+in = "header"
+name = "X-Nf-Request-Id"
+
+[[plugin]]
+name = "Vercel"
+category = "Hosting"
+description = "Vercel."
+website = "https://vercel.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Vercel\b'
+[[plugin.match]]
+in = "header"
+name = "X-Vercel-Id"
+[[plugin.match]]
+in = "header"
+name = "X-Vercel-Cache"
+
+[[plugin]]
+name = "GitHub-Pages"
+category = "Hosting"
+description = "GitHub Pages."
+website = "https://pages.github.com/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*GitHub\.com\s*$'
+[[plugin.match]]
+in = "header"
+name = "X-GitHub-Request-Id"
+certainty = 75
+
+[[plugin]]
+name = "Heroku"
+category = "Hosting"
+description = "Heroku, from its router."
+website = "https://www.heroku.com/"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '\bvegur\b|\bheroku-router\b'
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Heroku\s*$'
+
+[[plugin]]
+name = "Fly.io"
+category = "Hosting"
+description = "Fly.io."
+website = "https://fly.io/"
+[[plugin.match]]
+in = "header"
+name = "Fly-Request-Id"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Fly/'
+
+[[plugin]]
+name = "Render"
+category = "Hosting"
+description = "Render."
+website = "https://render.com/"
+[[plugin.match]]
+in = "header"
+name = "Rndr-Id"
+
+[[plugin]]
+name = "WP-Engine"
+category = "Hosting"
+description = "WP Engine managed WordPress hosting."
+website = "https://wpengine.com/"
+implies = ["WordPress"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '(?i)\bWP Engine\b'
+[[plugin.match]]
+in = "header"
+name = "Wpe-Backend"
+
+[[plugin]]
+name = "DDoS-Guard"
+category = "WAF"
+description = "DDoS-Guard."
+website = "https://ddos-guard.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*ddos-guard\b'
+[[plugin.match]]
+in = "cookie"
+name = "__ddg1_"
+
+[[plugin]]
+name = "AWS-WAF"
+category = "WAF"
+description = "AWS WAF, from its challenge token cookie or action header."
+website = "https://aws.amazon.com/waf/"
+[[plugin.match]]
+in = "cookie"
+name = "aws-waf-token"
+[[plugin.match]]
+in = "header"
+name = "X-Amzn-Waf-Action"
+regex = '^\s*(\S+)'
+string = "$1"
+
+[[plugin]]
+name = "Wordfence"
+category = "WAF"
+description = "Wordfence, the WordPress firewall plugin, from its block page."
+website = "https://www.wordfence.com/"
+implies = ["WordPress"]
+[[plugin.match]]
+in = "body"
+regex = '(?i)Generated by Wordfence'
+[[plugin.match]]
+in = "body"
+regex = '/wp-content/plugins/wordfence/'
+
+[[plugin]]
+name = "ModSecurity"
+category = "WAF"
+description = "ModSecurity, from its Server banner or error page."
+website = "https://modsecurity.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)\bmod_security(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '(?i)This error was generated by Mod_Security'
+
+[[plugin]]
+name = "Kong"
+category = "API gateways"
+description = "Kong API gateway."
+website = "https://konghq.com/"
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '\bkong/([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Kong-Proxy-Latency"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*kong/([\d.]+)'
+version = "$1"

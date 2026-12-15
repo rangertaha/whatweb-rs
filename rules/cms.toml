@@ -1,0 +1,588 @@
+# Content management systems, shops, wikis, forums and site builders: their
+# generator tags, asset paths, cookies and the files they ship (fetched at
+# aggression 3). Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "WordPress"
+category = "CMS"
+description = "WordPress."
+website = "https://wordpress.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^WordPress(?:\s+(\d[\d.]*(?:-[\w-]+)?))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/wp-(?:content|includes)/'
+[[plugin.match]]
+in = "header"
+name = "Link"
+regex = 'rel="https://api\.w\.org/"'
+[[plugin.match]]
+in = "header"
+name = "X-Pingback"
+regex = '/xmlrpc\.php'
+[[plugin.match]]
+in = "url"
+path = "/feed/"
+regex = '<generator>https?://wordpress\.org/\?v=([\d.]+)</generator>'
+version = "$1"
+[[plugin.match]]
+in = "url"
+path = "/wp-login.php"
+regex = '''<form[^>]+id=["']loginform["']'''
+string = "login page"
+
+[[plugin]]
+name = "WooCommerce"
+category = "E-commerce"
+description = "WooCommerce, the WordPress shop plugin."
+website = "https://woocommerce.com/"
+implies = ["WordPress"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^WooCommerce\s+([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/wp-content/plugins/woocommerce/'
+[[plugin.match]]
+in = "body"
+regex = '\bwoocommerce-no-js\b'
+
+[[plugin]]
+name = "Drupal"
+category = "CMS"
+description = "Drupal."
+website = "https://www.drupal.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "header"
+name = "X-Generator"
+regex = '^\s*Drupal\s+(\d+)'
+version = "$1"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Drupal\s+(\d+)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Drupal-Cache"
+[[plugin.match]]
+in = "header"
+name = "X-Drupal-Dynamic-Cache"
+[[plugin.match]]
+in = "body"
+regex = 'data-drupal-selector=|drupal-settings-json|jQuery\.extend\(Drupal\.settings'
+[[plugin.match]]
+in = "url"
+path = "/CHANGELOG.txt"
+regex = '(?m)^Drupal ([\d.]+),'
+version = "$1"
+[[plugin.match]]
+in = "url"
+path = "/core/CHANGELOG.txt"
+regex = '(?m)^Drupal ([\d.]+),'
+version = "$1"
+
+[[plugin]]
+name = "Joomla"
+category = "CMS"
+description = "Joomla!"
+website = "https://www.joomla.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Joomla!(?:\s+([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/media/(?:jui|system)/js/'
+certainty = 75
+[[plugin.match]]
+in = "url"
+path = "/administrator/manifests/files/joomla.xml"
+regex = '<version>([\d.]+)</version>'
+version = "$1"
+
+[[plugin]]
+name = "Ghost"
+category = "CMS"
+description = "Ghost publishing platform."
+website = "https://ghost.org/"
+implies = ["Node.js"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Ghost\s+([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Ghost-Cache-Status"
+
+[[plugin]]
+name = "Shopify"
+category = "E-commerce"
+description = "Shopify."
+website = "https://www.shopify.com/"
+[[plugin.match]]
+in = "header"
+name = "X-ShopId"
+regex = '^\s*(\d+)'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "Powered-By"
+regex = '^\s*Shopify\b'
+[[plugin.match]]
+in = "body"
+regex = '//cdn\.shopify\.com/|\bShopify\.theme\s*='
+[[plugin.match]]
+in = "cookie"
+name = "_shopify_y"
+
+[[plugin]]
+name = "Wix"
+category = "Website builders"
+description = "Wix."
+website = "https://www.wix.com/"
+[[plugin.match]]
+in = "header"
+name = "X-Wix-Request-Id"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Wix\.com Website Builder'
+[[plugin.match]]
+in = "body"
+regex = '//static\.wixstatic\.com/'
+
+[[plugin]]
+name = "Squarespace"
+category = "Website builders"
+description = "Squarespace."
+website = "https://www.squarespace.com/"
+[[plugin.match]]
+in = "body"
+regex = '<!-- This is Squarespace\. -->|//static1\.squarespace\.com/'
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*Squarespace\b'
+
+[[plugin]]
+name = "Webflow"
+category = "Website builders"
+description = "Webflow."
+website = "https://webflow.com/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Webflow\b'
+[[plugin.match]]
+in = "body"
+regex = '\sdata-wf-page="'
+
+[[plugin]]
+name = "Magento"
+category = "E-commerce"
+description = "Magento (Adobe Commerce)."
+website = "https://business.adobe.com/products/magento/magento-commerce.html"
+implies = ["PHP"]
+[[plugin.match]]
+in = "body"
+regex = 'type="text/x-magento-init"|/static/version\d+/frontend/'
+string = "2"
+[[plugin.match]]
+in = "body"
+regex = '\bMage\.Cookies\.'
+string = "1"
+[[plugin.match]]
+in = "header"
+name = "X-Magento-Cache-Debug"
+[[plugin.match]]
+in = "header"
+name = "X-Magento-Tags"
+
+[[plugin]]
+name = "PrestaShop"
+category = "E-commerce"
+description = "PrestaShop."
+website = "https://www.prestashop-project.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^PrestaShop\b'
+[[plugin.match]]
+in = "body"
+regex = '\bvar prestashop\s*='
+[[plugin.match]]
+in = "cookie"
+name = "PrestaShop-*"
+
+[[plugin]]
+name = "OpenCart"
+category = "E-commerce"
+description = "OpenCart."
+website = "https://www.opencart.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "OCSESSID"
+[[plugin.match]]
+in = "body"
+regex = 'catalog/view/(?:theme|javascript)/'
+certainty = 75
+
+[[plugin]]
+name = "BigCommerce"
+category = "E-commerce"
+description = "BigCommerce."
+website = "https://www.bigcommerce.com/"
+[[plugin.match]]
+in = "body"
+regex = '//cdn\d+\.bigcommerce\.com/'
+
+[[plugin]]
+name = "TYPO3"
+category = "CMS"
+description = "TYPO3."
+website = "https://typo3.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^TYPO3(?: CMS)?(?:\s+([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/typo3(?:conf|temp)/'
+
+[[plugin]]
+name = "Umbraco"
+category = "CMS"
+description = "Umbraco."
+website = "https://umbraco.com/"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "header"
+name = "X-Umbraco-Version"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/umbraco/'
+certainty = 75
+
+[[plugin]]
+name = "DNN"
+category = "CMS"
+description = "DNN Platform (DotNetNuke)."
+website = "https://www.dnnsoftware.com/"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "cookie"
+name = "dnn_IsMobile"
+[[plugin.match]]
+in = "body"
+regex = '<!-- DNN Platform|/DesktopModules/'
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^DotNetNuke'
+
+[[plugin]]
+name = "Concrete-CMS"
+category = "CMS"
+description = "Concrete CMS (concrete5)."
+website = "https://www.concretecms.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^(?:concrete5|Concrete CMS)(?:\s+-\s+([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '\bCCM_DISPATCHER_FILENAME\b'
+
+[[plugin]]
+name = "Sitecore"
+category = "CMS"
+description = "Sitecore."
+website = "https://www.sitecore.com/"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "cookie"
+name = "SC_ANALYTICS_GLOBAL_COOKIE"
+[[plugin.match]]
+in = "cookie"
+name = "sxa_site"
+[[plugin.match]]
+in = "body"
+regex = '''["']/-/media/'''
+certainty = 75
+
+[[plugin]]
+name = "Adobe-Experience-Manager"
+category = "CMS"
+description = "Adobe Experience Manager."
+website = "https://business.adobe.com/products/experience-manager/adobe-experience-manager.html"
+implies = ["Java"]
+[[plugin.match]]
+in = "body"
+regex = '/etc\.clientlibs/'
+[[plugin.match]]
+in = "body"
+regex = '''["']/content/dam/'''
+certainty = 75
+
+[[plugin]]
+name = "Craft-CMS"
+category = "CMS"
+description = "Craft CMS."
+website = "https://craftcms.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Craft CMS\b'
+[[plugin.match]]
+in = "cookie"
+name = "CRAFT_CSRF_TOKEN"
+[[plugin.match]]
+in = "cookie"
+name = "CraftSessionId"
+
+[[plugin]]
+name = "Statamic"
+category = "CMS"
+description = "Statamic."
+website = "https://statamic.com/"
+implies = ["Laravel"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Statamic\b'
+
+[[plugin]]
+name = "October-CMS"
+category = "CMS"
+description = "October CMS."
+website = "https://octobercms.com/"
+implies = ["Laravel"]
+[[plugin.match]]
+in = "cookie"
+name = "october_session"
+
+[[plugin]]
+name = "Grav"
+category = "CMS"
+description = "Grav flat-file CMS."
+website = "https://getgrav.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^GravCMS\b'
+
+[[plugin]]
+name = "Plone"
+category = "CMS"
+description = "Plone."
+website = "https://plone.org/"
+implies = ["Python"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Plone\b'
+
+[[plugin]]
+name = "HubSpot-CMS"
+category = "CMS"
+description = "HubSpot Content Hub."
+website = "https://www.hubspot.com/products/content"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^HubSpot\b'
+[[plugin.match]]
+in = "header"
+name = "X-HS-Hub-Id"
+regex = '^\s*(\d+)'
+string = "$1"
+
+[[plugin]]
+name = "Bitrix"
+category = "CMS"
+description = "1C-Bitrix."
+website = "https://www.1c-bitrix.ru/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-CMS"
+regex = '^\s*Bitrix Site Manager'
+[[plugin.match]]
+in = "cookie"
+name = "BITRIX_SM_*"
+
+[[plugin]]
+name = "Strapi"
+category = "CMS"
+description = "Strapi headless CMS."
+website = "https://strapi.io/"
+implies = ["Node.js"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Strapi\b'
+
+[[plugin]]
+name = "Blogger"
+category = "Blogs"
+description = "Blogger (Blogspot)."
+website = "https://www.blogger.com/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '(?i)^blogger$'
+[[plugin.match]]
+in = "body"
+regex = '//www\.blogger\.com/static/'
+
+[[plugin]]
+name = "MediaWiki"
+category = "Wikis"
+description = "MediaWiki."
+website = "https://www.mediawiki.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^MediaWiki\s+([\d.]+[\w.-]*)'
+version = "$1"
+[[plugin.match]]
+in = "link"
+regex = '/opensearch_desc\.php'
+certainty = 75
+[[plugin.match]]
+in = "body"
+regex = '/load\.php\?[^"]*modules='
+
+[[plugin]]
+name = "DokuWiki"
+category = "Wikis"
+description = "DokuWiki."
+website = "https://www.dokuwiki.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^DokuWiki\b'
+[[plugin.match]]
+in = "cookie"
+name = "DokuWiki"
+
+[[plugin]]
+name = "Confluence"
+category = "Wikis"
+description = "Atlassian Confluence."
+website = "https://www.atlassian.com/software/confluence"
+implies = ["Java"]
+[[plugin.match]]
+in = "header"
+name = "X-Confluence-Request-Time"
+[[plugin.match]]
+in = "meta"
+name = "confluence-base-url"
+[[plugin.match]]
+in = "body"
+regex = '''Atlassian Confluence</a>\s*<span id=["']footer-build-information["']>([\d.]+)'''
+version = "$1"
+
+[[plugin]]
+name = "Jira"
+category = "Issue trackers"
+description = "Atlassian Jira."
+website = "https://www.atlassian.com/software/jira"
+implies = ["Java"]
+[[plugin.match]]
+in = "meta"
+name = "application-name"
+regex = '^JIRA$'
+[[plugin.match]]
+in = "body"
+regex = '<meta name="application-name" content="JIRA" data-name="jira" data-version="([\d.]+)"'
+version = "$1"
+
+[[plugin]]
+name = "Discourse"
+category = "Forums"
+description = "Discourse."
+website = "https://www.discourse.org/"
+implies = ["Ruby-on-Rails"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Discourse\s+([\d.]+[\w.-]*)'
+version = "$1"
+
+[[plugin]]
+name = "phpBB"
+category = "Forums"
+description = "phpBB."
+website = "https://www.phpbb.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "phpbb3_*"
+[[plugin.match]]
+in = "body"
+regex = '(?i)Powered by <a href="https?://www\.phpbb\.com/">phpBB</a>'
+
+[[plugin]]
+name = "vBulletin"
+category = "Forums"
+description = "vBulletin."
+website = "https://www.vbulletin.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^vBulletin(?:\s+([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "cookie"
+name = "bblastvisit"
+
+[[plugin]]
+name = "XenForo"
+category = "Forums"
+description = "XenForo."
+website = "https://xenforo.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "body"
+regex = '<html[^>]+id="XF"'
+[[plugin.match]]
+in = "cookie"
+name = "xf_csrf"
+
+[[plugin]]
+name = "Moodle"
+category = "LMS"
+description = "Moodle learning platform."
+website = "https://moodle.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "MoodleSession"
+[[plugin.match]]
+in = "body"
+regex = '\bM\.cfg\s*=\s*\{'

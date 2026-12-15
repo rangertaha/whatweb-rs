@@ -1,0 +1,194 @@
+# General facts about a response: the server banner, the title, cookies,
+# redirects and headers worth listing. Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "HTTPServer"
+category = "General"
+description = "The Server header, as sent."
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "Title"
+category = "General"
+description = "The page title, cut at 120 characters."
+[[plugin.match]]
+in = "title"
+regex = '(?s)^(.{1,120})'
+string = "$1"
+
+[[plugin]]
+name = "MetaGenerator"
+category = "General"
+description = "The content of <meta name=\"generator\">."
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "X-Powered-By"
+category = "General"
+description = "The X-Powered-By header, which often names the language or framework."
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "X-Generator"
+category = "General"
+description = "The X-Generator header some CMSs send."
+[[plugin.match]]
+in = "header"
+name = "X-Generator"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "RedirectLocation"
+category = "General"
+description = "Where an HTTP redirect points."
+[[plugin.match]]
+in = "header"
+name = "Location"
+regex = '^\s*(\S.*)'
+string = "$1"
+
+[[plugin]]
+name = "Meta-Refresh-Redirect"
+category = "General"
+description = "Where a <meta http-equiv=\"refresh\"> redirect points."
+[[plugin.match]]
+in = "meta"
+name = "refresh"
+regex = '''(?i)url\s*=\s*['"]?([^'"]+)'''
+string = "$1"
+
+[[plugin]]
+name = "Cookies"
+category = "General"
+description = "Names of the cookies the response sets."
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*([^=;\s]+)='
+string = "$1"
+
+[[plugin]]
+name = "HttpOnly"
+category = "General"
+description = "Cookies set with the HttpOnly flag."
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*([^=;\s]+)=.*;\s*(?i:httponly)\b'
+string = "$1"
+
+[[plugin]]
+name = "UncommonHeaders"
+category = "General"
+description = "Response headers outside a list of common ones; they often name the software behind a site."
+[[plugin.match]]
+in = "uncommon-headers"
+string = "$1"
+
+[[plugin]]
+name = "Via-Proxy"
+category = "General"
+description = "The Via header, added by proxies and CDNs on the way."
+[[plugin.match]]
+in = "header"
+name = "Via"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "Email"
+category = "General"
+description = "Email addresses in the page."
+[[plugin.match]]
+in = "body"
+regex = '\b([A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,6})\b'
+string = "$1"
+
+[[plugin]]
+name = "HTML5"
+category = "General"
+description = "The page starts with the HTML5 doctype."
+[[plugin.match]]
+in = "body"
+regex = '(?i)\A\s*<!doctype\s+html\s*>'
+
+[[plugin]]
+name = "Open-Graph-Protocol"
+category = "General"
+description = "Open Graph meta tags (og:title and friends)."
+[[plugin.match]]
+in = "meta"
+name = "og:type"
+regex = '^\s*(\S.{0,39})'
+string = "$1"
+[[plugin.match]]
+in = "meta"
+name = "og:title"
+
+[[plugin]]
+name = "Meta-Author"
+category = "General"
+description = "The content of <meta name=\"author\">."
+[[plugin.match]]
+in = "meta"
+name = "author"
+regex = '^\s*(\S.{0,79})'
+string = "$1"
+
+[[plugin]]
+name = "X-UA-Compatible"
+category = "General"
+description = "The X-UA-Compatible header or meta tag, a sign of pages written for old Internet Explorer."
+[[plugin.match]]
+in = "header"
+name = "X-UA-Compatible"
+regex = '^\s*(\S.*)'
+string = "$1"
+[[plugin.match]]
+in = "meta"
+name = "x-ua-compatible"
+regex = '^\s*(\S.*)'
+string = "$1"
+
+[[plugin]]
+name = "PasswordField"
+category = "General"
+description = "The page has a password input, so a login form."
+[[plugin.match]]
+in = "body"
+regex = '''(?i)<input\b[^>]*\btype\s*=\s*["']?password\b'''
+
+[[plugin]]
+name = "WWW-Authenticate"
+category = "General"
+description = "HTTP authentication is required; the scheme and realm."
+[[plugin.match]]
+in = "header"
+name = "WWW-Authenticate"
+regex = '(?i)^\s*(\w+)(?:.*?realm="([^"]*)")?'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "WWW-Authenticate"
+regex = '(?i)realm="([^"]+)"'
+string = "$1"
+
+[[plugin]]
+name = "Index-Of"
+category = "General"
+description = "A directory listing."
+[[plugin.match]]
+in = "title"
+regex = '^Index of (/.*)'
+string = "$1"

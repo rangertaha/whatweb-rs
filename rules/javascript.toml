@@ -1,0 +1,497 @@
+# JavaScript libraries, CSS frameworks and web fonts, mostly from the file
+# names and CDN paths their own install instructions use. Written for
+# whatweb-rs (MIT).
+
+[[plugin]]
+name = "jQuery"
+category = "JavaScript libraries"
+description = "jQuery."
+website = "https://jquery.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery[.-]?(\d+\.\d+(?:\.\d+)?)(?:\.slim)?(?:\.min)?\.js'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery(?:\.slim)?(?:\.min)?\.js\?ver=(\d+\.\d+(?:\.\d+)?)'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery/(\d+\.\d+(?:\.\d+)?)/jquery(?:\.slim)?(?:\.min)?\.js'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bjquery@(\d+\.\d+(?:\.\d+)?)'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery(?:\.slim)?(?:\.min)?\.js(?:\?|$)'
+
+[[plugin]]
+name = "jQuery-UI"
+category = "JavaScript libraries"
+description = "jQuery UI."
+website = "https://jqueryui.com/"
+implies = ["jQuery"]
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery-ui(?:[.-](\d+\.\d+(?:\.\d+)?))?(?:\.custom)?(?:\.min)?\.js'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jqueryui/(\d+\.\d+(?:\.\d+)?)/'
+version = "$1"
+
+[[plugin]]
+name = "jQuery-Migrate"
+category = "JavaScript libraries"
+description = "jQuery Migrate, the compatibility layer for old jQuery code."
+website = "https://github.com/jquery/jquery-migrate"
+implies = ["jQuery"]
+[[plugin.match]]
+in = "script"
+regex = '(?i)/jquery-migrate(?:-(\d+\.\d+(?:\.\d+)?))?(?:\.min)?\.js(?:\?ver=(\d+\.\d+(?:\.\d+)?))?'
+version = "$1$2"
+
+[[plugin]]
+name = "React"
+category = "JavaScript frameworks"
+description = "React."
+website = "https://react.dev/"
+[[plugin.match]]
+in = "body"
+regex = '\bdata-reactroot\b'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/react(?:-dom)?(?:\.production|\.development)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\breact(?:-dom)?@(\d+\.\d+(?:\.\d+)?)'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/react(?:-dom)?/(\d+\.\d+(?:\.\d+)?)/'
+version = "$1"
+
+[[plugin]]
+name = "Vue.js"
+category = "JavaScript frameworks"
+description = "Vue.js."
+website = "https://vuejs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/vue(?:\.runtime)?(?:\.global)?(?:\.prod)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bvue@(\d+\.\d+(?:\.\d+)?)'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/vue/(\d+\.\d+(?:\.\d+)?)/'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '\sdata-v-[0-9a-f]{8}\b|\sdata-v-app\b'
+certainty = 75
+
+[[plugin]]
+name = "Angular"
+category = "JavaScript frameworks"
+description = "Angular (version 2 and later)."
+website = "https://angular.dev/"
+[[plugin.match]]
+in = "body"
+regex = '\bng-version="([\d.]+)"'
+version = "$1"
+
+[[plugin]]
+name = "AngularJS"
+category = "JavaScript frameworks"
+description = "AngularJS (Angular 1.x)."
+website = "https://angularjs.org/"
+[[plugin.match]]
+in = "body"
+regex = '''<[^>]+\sng-app(?:=["'][^"']*["'])?[\s>]'''
+[[plugin.match]]
+in = "script"
+regex = '(?i)/angular(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/angular\.js/(1\.\d+\.\d+)/|\bangular@(1\.\d+\.\d+)'
+version = "$1$2"
+
+[[plugin]]
+name = "Bootstrap"
+category = "CSS frameworks"
+description = "Bootstrap."
+website = "https://getbootstrap.com/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)/bootstrap(?:\.min)?\.css'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/bootstrap(?:\.bundle)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "link"
+regex = '(?i)\bbootstrap@(\d+\.\d+(?:\.\d+)?)|/bootstrap/(\d+\.\d+(?:\.\d+)?)/'
+version = "$1$2"
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bbootstrap@(\d+\.\d+(?:\.\d+)?)|/bootstrap/(\d+\.\d+(?:\.\d+)?)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Font-Awesome"
+category = "Fonts"
+description = "Font Awesome icons."
+website = "https://fontawesome.com/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)/font-?awesome(?:\.min)?\.css|/(?:all|fontawesome)(?:\.min)?\.css.*fontawesome'
+[[plugin.match]]
+in = "link"
+regex = '(?i)/font-awesome/(\d+\.\d+(?:\.\d+)?)/|fontawesome-free@(\d+\.\d+(?:\.\d+)?)'
+version = "$1$2"
+[[plugin.match]]
+in = "script"
+regex = '(?i)kit\.fontawesome\.com/'
+
+[[plugin]]
+name = "Lodash"
+category = "JavaScript libraries"
+description = "Lodash."
+website = "https://lodash.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/lodash(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\blodash@(\d+\.\d+\.\d+)|/lodash\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Moment.js"
+category = "JavaScript libraries"
+description = "Moment.js date library."
+website = "https://momentjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/moment(?:-with-locales)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bmoment@(\d+\.\d+\.\d+)|/moment\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Underscore.js"
+category = "JavaScript libraries"
+description = "Underscore.js."
+website = "https://underscorejs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/underscore(?:-min|\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bunderscore@(\d+\.\d+\.\d+)|/underscore\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Backbone.js"
+category = "JavaScript frameworks"
+description = "Backbone.js."
+website = "https://backbonejs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/backbone(?:-min|\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bbackbone@(\d+\.\d+\.\d+)|/backbone\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Ember.js"
+category = "JavaScript frameworks"
+description = "Ember.js."
+website = "https://emberjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/ember(?:\.min|\.prod)?\.js'
+[[plugin.match]]
+in = "body"
+regex = '<meta name="[\w-]+/config/environment"'
+[[plugin.match]]
+in = "body"
+regex = 'class="[^"]*\bember-view\b'
+
+[[plugin]]
+name = "Svelte"
+category = "JavaScript frameworks"
+description = "Svelte, from its scoped class names."
+website = "https://svelte.dev/"
+[[plugin.match]]
+in = "body"
+regex = 'class="[^"]*\bsvelte-[a-z0-9]{5,8}\b'
+certainty = 75
+
+[[plugin]]
+name = "Alpine.js"
+category = "JavaScript frameworks"
+description = "Alpine.js."
+website = "https://alpinejs.dev/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)\balpinejs(?:@(\d+\.\d+\.\d+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '\sx-data(?:=|\s|>)'
+certainty = 75
+
+[[plugin]]
+name = "htmx"
+category = "JavaScript libraries"
+description = "htmx."
+website = "https://htmx.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bhtmx\.org@(\d+\.\d+\.\d+)'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/htmx(?:\.min)?\.js'
+[[plugin.match]]
+in = "body"
+regex = '\shx-(?:get|post|put|delete|target|swap|boost)='
+certainty = 75
+
+[[plugin]]
+name = "Modernizr"
+category = "JavaScript libraries"
+description = "Modernizr feature detection."
+website = "https://modernizr.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/modernizr(?:[.-](\d+\.\d+(?:\.\d+)?))?(?:[.-]custom)?(?:\.min)?\.js'
+version = "$1"
+
+[[plugin]]
+name = "Popper"
+category = "JavaScript libraries"
+description = "Popper tooltip positioning."
+website = "https://popper.js.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/popper(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)@popperjs/core@(\d+\.\d+\.\d+)|/popper\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "D3"
+category = "JavaScript libraries"
+description = "D3.js data visualisation."
+website = "https://d3js.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/d3(?:\.v(\d+))?(?:\.min)?\.js'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bd3@(\d+(?:\.\d+){0,2})|/d3/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Chart.js"
+category = "JavaScript libraries"
+description = "Chart.js."
+website = "https://www.chartjs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/chart(?:\.umd)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bchart\.js@(\d+\.\d+\.\d+)|/Chart\.js/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Three.js"
+category = "JavaScript libraries"
+description = "three.js 3D library."
+website = "https://threejs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/three(?:\.module)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bthree@(\d+\.\d+\.\d+)|/three\.js/r?(\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Swiper"
+category = "JavaScript libraries"
+description = "Swiper slider."
+website = "https://swiperjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/swiper(?:-bundle)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bswiper@(\d+(?:\.\d+){0,2})'
+version = "$1"
+
+[[plugin]]
+name = "Select2"
+category = "JavaScript libraries"
+description = "Select2 select boxes."
+website = "https://select2.org/"
+implies = ["jQuery"]
+[[plugin.match]]
+in = "script"
+regex = '(?i)/select2(?:\.full)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bselect2@(\d+\.\d+\.\d+)|/select2/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Tailwind-CSS"
+category = "CSS frameworks"
+description = "Tailwind CSS, from its CDN script or a stylesheet named after it."
+website = "https://tailwindcss.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)cdn\.tailwindcss\.com'
+[[plugin.match]]
+in = "link"
+regex = '(?i)/tailwind(?:css)?(?:\.min)?\.css|\btailwindcss@(\d+\.\d+\.\d+)'
+version = "$1"
+
+[[plugin]]
+name = "Bulma"
+category = "CSS frameworks"
+description = "Bulma."
+website = "https://bulma.io/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)/bulma(?:\.min)?\.css'
+[[plugin.match]]
+in = "link"
+regex = '(?i)\bbulma@(\d+\.\d+\.\d+)|/bulma/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Foundation"
+category = "CSS frameworks"
+description = "Foundation by Zurb."
+website = "https://get.foundation/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)/foundation(?:\.min)?\.css'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/foundation(?:\.min)?\.js'
+[[plugin.match]]
+in = "link"
+regex = '(?i)\bfoundation-sites@(\d+\.\d+\.\d+)'
+version = "$1"
+
+[[plugin]]
+name = "Materialize"
+category = "CSS frameworks"
+description = "Materialize CSS."
+website = "https://materializecss.github.io/materialize/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)/materialize(?:\.min)?\.css'
+[[plugin.match]]
+in = "link"
+regex = '(?i)/materialize/(\d+\.\d+\.\d+)/'
+version = "$1"
+
+[[plugin]]
+name = "Google-Font-API"
+category = "Fonts"
+description = "Google Fonts."
+website = "https://fonts.google.com/"
+[[plugin.match]]
+in = "link"
+regex = '(?i)//fonts\.googleapis\.com/'
+[[plugin.match]]
+in = "body"
+regex = '''(?i)@import\s+url\(\s*["']?https://fonts\.googleapis\.com/'''
+
+[[plugin]]
+name = "Prism"
+category = "JavaScript libraries"
+description = "Prism syntax highlighter."
+website = "https://prismjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/prism(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/prism/(\d+\.\d+\.\d+)/|\bprismjs@(\d+\.\d+\.\d+)'
+version = "$1$2"
+
+[[plugin]]
+name = "Highlight.js"
+category = "JavaScript libraries"
+description = "highlight.js syntax highlighter."
+website = "https://highlightjs.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/highlight(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/highlight\.js/(\d+\.\d+\.\d+)/|cdn-assets@(\d+\.\d+\.\d+)'
+version = "$1$2"
+
+[[plugin]]
+name = "Socket.io"
+category = "JavaScript libraries"
+description = "Socket.IO client."
+website = "https://socket.io/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/socket\.io(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)/socket\.io/(\d+\.\d+\.\d+)/|socket\.io-client@(\d+\.\d+\.\d+)'
+version = "$1$2"
+
+[[plugin]]
+name = "GSAP"
+category = "JavaScript libraries"
+description = "GSAP animation library."
+website = "https://gsap.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/gsap(?:\.min)?\.js|/TweenMax(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bgsap@(\d+\.\d+\.\d+)|/gsap/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "Leaflet"
+category = "JavaScript libraries"
+description = "Leaflet maps."
+website = "https://leafletjs.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/leaflet(?:-src)?(?:\.min)?\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)\bleaflet@(\d+\.\d+\.\d+)|/leaflet/(\d+\.\d+\.\d+)/'
+version = "$1$2"
+
+[[plugin]]
+name = "MathJax"
+category = "JavaScript libraries"
+description = "MathJax."
+website = "https://www.mathjax.org/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)/MathJax\.js|\bmathjax@(\d+(?:\.\d+){0,2})|/mathjax/(\d+\.\d+\.\d+)/'
+version = "$1$2"

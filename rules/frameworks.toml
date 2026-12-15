@@ -1,0 +1,437 @@
+# Languages, web frameworks and static site generators: framework headers,
+# default session cookie names, CSRF token fields and generator tags.
+# Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "PHP"
+category = "Languages"
+description = "PHP."
+website = "https://www.php.net/"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '(?i)\bPHP(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '\bPHP/([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "cookie"
+name = "PHPSESSID"
+
+[[plugin]]
+name = "Python"
+category = "Languages"
+description = "Python."
+website = "https://www.python.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '\b(?:C?Python)/([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Ruby"
+category = "Languages"
+description = "Ruby."
+website = "https://www.ruby-lang.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '\bRuby/([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Perl"
+category = "Languages"
+description = "Perl, when the Server header lists it (mod_perl)."
+website = "https://www.perl.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '\bPerl/v?([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Java"
+category = "Languages"
+description = "Java, from a servlet session cookie or a servlet/JSP header."
+website = "https://www.java.com/"
+[[plugin.match]]
+in = "cookie"
+name = "JSESSIONID"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '\b(?:Servlet|JSP)/([\d.]+)'
+string = "$0"
+
+[[plugin]]
+name = "Node.js"
+category = "Languages"
+description = "Node.js, usually implied by a framework that runs on it."
+website = "https://nodejs.org/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '(?i)^\s*node(?:\.js)?(?:/v?([\d.]+))?\s*$'
+version = "$1"
+
+[[plugin]]
+name = "ASP.NET"
+category = "Frameworks"
+description = "Microsoft ASP.NET."
+website = "https://dotnet.microsoft.com/apps/aspnet"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*ASP\.NET'
+[[plugin.match]]
+in = "header"
+name = "X-AspNet-Version"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "cookie"
+name = "ASP.NET_SessionId"
+[[plugin.match]]
+in = "cookie"
+name = ".ASPXAUTH"
+[[plugin.match]]
+in = "body"
+regex = '<input[^>]+name="__VIEWSTATE"'
+
+[[plugin]]
+name = "ASP.NET-MVC"
+category = "Frameworks"
+description = "ASP.NET MVC."
+website = "https://dotnet.microsoft.com/apps/aspnet/mvc"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "header"
+name = "X-AspNetMvc-Version"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<input[^>]+name="__RequestVerificationToken"'
+certainty = 75
+
+[[plugin]]
+name = "Blazor"
+category = "Frameworks"
+description = "ASP.NET Core Blazor."
+website = "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "script"
+regex = '_framework/blazor\.(?:web|server|webassembly)\.js'
+
+[[plugin]]
+name = "Express"
+category = "Frameworks"
+description = "Express, the Node.js web framework."
+website = "https://expressjs.com/"
+implies = ["Node.js"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Express\b'
+
+[[plugin]]
+name = "Django"
+category = "Frameworks"
+description = "Django, the Python web framework."
+website = "https://www.djangoproject.com/"
+implies = ["Python"]
+[[plugin.match]]
+in = "body"
+regex = '''<input[^>]+name=["']csrfmiddlewaretoken["']'''
+[[plugin.match]]
+in = "cookie"
+name = "csrftoken"
+certainty = 75
+[[plugin.match]]
+in = "cookie"
+name = "django_language"
+[[plugin.match]]
+in = "body"
+regex = 'because you have <code>DEBUG = True</code> in your Django settings file'
+string = "DEBUG = True"
+
+[[plugin]]
+name = "Ruby-on-Rails"
+category = "Frameworks"
+description = "Ruby on Rails."
+website = "https://rubyonrails.org/"
+implies = ["Ruby"]
+[[plugin.match]]
+in = "meta"
+name = "csrf-param"
+regex = '^authenticity_token$'
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*_[\w-]+_session='
+certainty = 75
+[[plugin.match]]
+in = "header"
+name = "X-Runtime"
+regex = '^\s*\d+\.\d+\s*$'
+certainty = 50
+
+[[plugin]]
+name = "Laravel"
+category = "Frameworks"
+description = "Laravel, the PHP framework."
+website = "https://laravel.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "laravel_session"
+[[plugin.match]]
+in = "cookie"
+name = "XSRF-TOKEN"
+certainty = 50
+
+[[plugin]]
+name = "Symfony"
+category = "Frameworks"
+description = "Symfony, the PHP framework."
+website = "https://symfony.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "header"
+name = "X-Debug-Token"
+string = "profiler"
+[[plugin.match]]
+in = "cookie"
+name = "sf_redirect"
+[[plugin.match]]
+in = "body"
+regex = '<div id="sfwdt[0-9a-f]+" class="sf-toolbar'
+string = "toolbar"
+
+[[plugin]]
+name = "CodeIgniter"
+category = "Frameworks"
+description = "CodeIgniter, the PHP framework."
+website = "https://codeigniter.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "ci_session"
+
+[[plugin]]
+name = "CakePHP"
+category = "Frameworks"
+description = "CakePHP."
+website = "https://cakephp.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "CAKEPHP"
+
+[[plugin]]
+name = "Yii"
+category = "Frameworks"
+description = "Yii, the PHP framework."
+website = "https://www.yiiframework.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "YII_CSRF_TOKEN"
+[[plugin.match]]
+in = "script"
+regex = '/yii\.js(?:\?|$)'
+[[plugin.match]]
+in = "cookie"
+name = "_csrf"
+certainty = 50
+
+[[plugin]]
+name = "Spring"
+category = "Frameworks"
+description = "Spring and Spring Boot, the Java frameworks."
+website = "https://spring.io/"
+implies = ["Java"]
+[[plugin.match]]
+in = "body"
+regex = '<h1>Whitelabel Error Page</h1>'
+string = "Spring Boot"
+[[plugin.match]]
+in = "header"
+name = "X-Application-Context"
+[[plugin.match]]
+in = "favicon"
+mmh3 = 116323821
+md5 = "0488faca4c19046b94d07c3ee83cf9d6"
+string = "Spring Boot favicon"
+[[plugin.match]]
+in = "url"
+path = "/actuator/health"
+regex = '"status"\s*:\s*"(UP|DOWN|OUT_OF_SERVICE)"'
+string = "actuator exposed"
+
+[[plugin]]
+name = "ColdFusion"
+category = "Languages"
+description = "Adobe ColdFusion or Lucee."
+website = "https://www.adobe.com/products/coldfusion-family.html"
+[[plugin.match]]
+in = "cookie"
+name = "CFID"
+[[plugin.match]]
+in = "cookie"
+name = "CFTOKEN"
+
+[[plugin]]
+name = "Phoenix"
+category = "Frameworks"
+description = "Phoenix, the Elixir web framework (LiveView pages)."
+website = "https://www.phoenixframework.org/"
+[[plugin.match]]
+in = "body"
+regex = '\bdata-phx-(?:main|session|static)\b'
+
+[[plugin]]
+name = "Next.js"
+category = "Frameworks"
+description = "Next.js, the React framework."
+website = "https://nextjs.org/"
+implies = ["React", "Node.js"]
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Next\.js(?:\s+([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<script id="__NEXT_DATA__"'
+[[plugin.match]]
+in = "script"
+regex = '/_next/static/'
+[[plugin.match]]
+in = "header"
+name = "X-Nextjs-Cache"
+
+[[plugin]]
+name = "Nuxt"
+category = "Frameworks"
+description = "Nuxt, the Vue framework."
+website = "https://nuxt.com/"
+implies = ["Vue.js"]
+[[plugin.match]]
+in = "body"
+regex = 'window\.__NUXT__|<div id="__nuxt"'
+[[plugin.match]]
+in = "script"
+regex = '/_nuxt/'
+[[plugin.match]]
+in = "link"
+regex = '/_nuxt/'
+
+[[plugin]]
+name = "Gatsby"
+category = "Static site generators"
+description = "Gatsby, the React static site generator."
+website = "https://www.gatsbyjs.com/"
+implies = ["React"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Gatsby\s+([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<div id="___gatsby"'
+
+[[plugin]]
+name = "SvelteKit"
+category = "Frameworks"
+description = "SvelteKit."
+website = "https://svelte.dev/docs/kit"
+implies = ["Svelte"]
+[[plugin.match]]
+in = "body"
+regex = '\bdata-sveltekit-[a-z]+|__sveltekit_[a-z0-9]+'
+
+[[plugin]]
+name = "Remix"
+category = "Frameworks"
+description = "Remix, the React framework."
+website = "https://remix.run/"
+implies = ["React"]
+[[plugin.match]]
+in = "body"
+regex = 'window\.__remixContext\s*='
+
+[[plugin]]
+name = "Astro"
+category = "Static site generators"
+description = "Astro."
+website = "https://astro.build/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Astro\s+v?([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<astro-island\b'
+
+[[plugin]]
+name = "Hugo"
+category = "Static site generators"
+description = "Hugo."
+website = "https://gohugo.io/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Hugo\s+([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Jekyll"
+category = "Static site generators"
+description = "Jekyll."
+website = "https://jekyllrb.com/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Jekyll\s+v?([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Docusaurus"
+category = "Static site generators"
+description = "Docusaurus documentation sites."
+website = "https://docusaurus.io/"
+implies = ["React"]
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^Docusaurus\s+v?([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "MkDocs"
+category = "Static site generators"
+description = "MkDocs documentation sites."
+website = "https://www.mkdocs.org/"
+[[plugin.match]]
+in = "meta"
+name = "generator"
+regex = '^mkdocs-([\d.]+)'
+version = "$1"
+
+[[plugin]]
+name = "Sphinx"
+category = "Static site generators"
+description = "Sphinx documentation sites."
+website = "https://www.sphinx-doc.org/"
+[[plugin.match]]
+in = "body"
+regex = 'Created using <a href="https?://www\.sphinx-doc\.org/">Sphinx</a>\s*(\d+(?:\.\d+)+)'
+version = "$1"

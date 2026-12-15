@@ -1,0 +1,381 @@
+# Web applications people run on their own hosts: CI servers, dashboards,
+# admin panels, webmail, code forges and the like. Favicon hashes were
+# computed by whatweb-rs from each project's own favicon file; see
+# data/README.md for the sources. Written for whatweb-rs (MIT).
+
+[[plugin]]
+name = "Jenkins"
+category = "CI/CD"
+description = "Jenkins automation server."
+website = "https://www.jenkins.io/"
+implies = ["Java"]
+[[plugin.match]]
+in = "header"
+name = "X-Jenkins"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Hudson"
+[[plugin.match]]
+in = "favicon"
+mmh3 = 81586312
+md5 = "23e8c7bd78e8cd826c5a6073b15068b1"
+string = "favicon"
+
+[[plugin]]
+name = "Grafana"
+category = "Dashboards"
+description = "Grafana."
+website = "https://grafana.com/"
+[[plugin.match]]
+in = "body"
+regex = 'window\.grafanaBootData\s*='
+[[plugin.match]]
+in = "body"
+regex = '"buildInfo":\{[^}]*?"version":"([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "cookie"
+name = "grafana_session"
+[[plugin.match]]
+in = "favicon"
+mmh3 = 2123863676
+md5 = "bcc4933f81eff43e5d9bcc5b2828aa70"
+string = "favicon"
+
+[[plugin]]
+name = "Kibana"
+category = "Dashboards"
+description = "Kibana."
+website = "https://www.elastic.co/kibana"
+[[plugin.match]]
+in = "header"
+name = "Kbn-Name"
+[[plugin.match]]
+in = "header"
+name = "Kbn-Version"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '<kbn-injected-metadata|<title>Elastic</title>'
+certainty = 75
+
+[[plugin]]
+name = "Elasticsearch"
+category = "Databases"
+description = "Elasticsearch, answering on its HTTP port."
+website = "https://www.elastic.co/elasticsearch"
+[[plugin.match]]
+in = "body"
+regex = '"tagline"\s*:\s*"You Know, for Search"'
+[[plugin.match]]
+in = "body"
+regex = '(?s)"cluster_name".*"number"\s*:\s*"([\d.]+)"'
+version = "$1"
+
+[[plugin]]
+name = "phpMyAdmin"
+category = "Database tools"
+description = "phpMyAdmin."
+website = "https://www.phpmyadmin.net/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "title"
+regex = '\bphpMyAdmin\b'
+[[plugin.match]]
+in = "cookie"
+name = "phpMyAdmin"
+[[plugin.match]]
+in = "cookie"
+name = "pma_lang"
+[[plugin.match]]
+in = "favicon"
+mmh3 = -476231906
+md5 = "531b63a51234bb06c9d77f219eb25553"
+string = "favicon"
+
+[[plugin]]
+name = "Adminer"
+category = "Database tools"
+description = "Adminer."
+website = "https://www.adminer.org/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "title"
+regex = '\bAdminer\s*$'
+[[plugin.match]]
+in = "body"
+regex = '''<span class=["']version["']>([\d.]+)</span>'''
+version = "$1"
+certainty = 50
+
+[[plugin]]
+name = "GitLab"
+category = "Code forges"
+description = "GitLab."
+website = "https://about.gitlab.com/"
+implies = ["Ruby-on-Rails"]
+[[plugin.match]]
+in = "cookie"
+name = "_gitlab_session"
+[[plugin.match]]
+in = "meta"
+name = "og:site_name"
+regex = '^GitLab$'
+[[plugin.match]]
+in = "body"
+regex = 'gon\.gitlab_url\s*='
+
+[[plugin]]
+name = "Gitea"
+category = "Code forges"
+description = "Gitea."
+website = "https://about.gitea.com/"
+[[plugin.match]]
+in = "cookie"
+name = "i_like_gitea"
+[[plugin.match]]
+in = "body"
+regex = 'Powered by Gitea\s+Version:\s*([\w.+-]+)'
+version = "$1"
+[[plugin.match]]
+in = "favicon"
+mmh3 = -1668137428
+md5 = "e90d8dffba444c7f6211e99d678e5cb2"
+string = "favicon"
+
+[[plugin]]
+name = "Roundcube"
+category = "Webmail"
+description = "Roundcube webmail."
+website = "https://roundcube.net/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "roundcube_sessid"
+[[plugin.match]]
+in = "body"
+regex = '\brcmail\.set_env\(|new rcube_webmail\('
+[[plugin.match]]
+in = "favicon"
+mmh3 = -1754690812
+md5 = "924a68d347c80d0e502157e83812bb23"
+string = "favicon"
+
+[[plugin]]
+name = "Nextcloud"
+category = "File sharing"
+description = "Nextcloud."
+website = "https://nextcloud.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "title"
+regex = '\bNextcloud$'
+[[plugin.match]]
+in = "cookie"
+name = "nc_sameSiteCookiestrict"
+[[plugin.match]]
+in = "favicon"
+mmh3 = 167837543
+md5 = "68f33e69aa1a4a9cbfbacd6a553ef422"
+string = "favicon"
+
+[[plugin]]
+name = "Keycloak"
+category = "Identity"
+description = "Keycloak identity server."
+website = "https://www.keycloak.org/"
+implies = ["Java"]
+[[plugin.match]]
+in = "cookie"
+name = "KC_RESTART"
+[[plugin.match]]
+in = "cookie"
+name = "AUTH_SESSION_ID"
+certainty = 75
+[[plugin.match]]
+in = "link"
+regex = '/resources/[\w.-]+/(?:login|common)/keycloak'
+
+[[plugin]]
+name = "SonarQube"
+category = "Code quality"
+description = "SonarQube."
+website = "https://www.sonarsource.com/products/sonarqube/"
+implies = ["Java"]
+[[plugin.match]]
+in = "title"
+regex = '^SonarQube$'
+
+[[plugin]]
+name = "Prometheus"
+category = "Monitoring"
+description = "Prometheus server UI."
+website = "https://prometheus.io/"
+[[plugin.match]]
+in = "title"
+regex = '^Prometheus Time Series Collection and Processing Server$'
+
+[[plugin]]
+name = "Zabbix"
+category = "Monitoring"
+description = "Zabbix."
+website = "https://www.zabbix.com/"
+implies = ["PHP"]
+[[plugin.match]]
+in = "cookie"
+name = "zbx_session"
+[[plugin.match]]
+in = "cookie"
+name = "zbx_sessionid"
+[[plugin.match]]
+in = "title"
+regex = '(?:^|:\s)Zabbix$'
+
+[[plugin]]
+name = "Nagios"
+category = "Monitoring"
+description = "Nagios Core, from its login realm."
+website = "https://www.nagios.org/"
+[[plugin.match]]
+in = "header"
+name = "WWW-Authenticate"
+regex = '(?i)realm="Nagios Access"'
+
+[[plugin]]
+name = "Webmin"
+category = "Admin panels"
+description = "Webmin server administration."
+website = "https://webmin.com/"
+implies = ["Perl"]
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*MiniServ(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^Login to Webmin$'
+
+[[plugin]]
+name = "cPanel"
+category = "Admin panels"
+description = "cPanel and WHM."
+website = "https://cpanel.net/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*cpsrvd(?:/([\d.]+))?'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^(?:cPanel|WHM) Login$'
+
+[[plugin]]
+name = "Plesk"
+category = "Admin panels"
+description = "Plesk hosting panel."
+website = "https://www.plesk.com/"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '^\s*Plesk(Lin|Win)\b'
+string = "$1"
+
+[[plugin]]
+name = "RabbitMQ"
+category = "Message brokers"
+description = "RabbitMQ management UI."
+website = "https://www.rabbitmq.com/"
+[[plugin.match]]
+in = "title"
+regex = '^RabbitMQ Management$'
+
+[[plugin]]
+name = "MinIO"
+category = "Storage"
+description = "MinIO object storage."
+website = "https://min.io/"
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '^\s*MinIO\b'
+
+[[plugin]]
+name = "Docker-Registry"
+category = "Storage"
+description = "A Docker (OCI distribution) registry."
+website = "https://distribution.github.io/distribution/"
+[[plugin.match]]
+in = "header"
+name = "Docker-Distribution-Api-Version"
+regex = '^\s*(\S+)'
+string = "$1"
+
+[[plugin]]
+name = "Swagger-UI"
+category = "Developer tools"
+description = "Swagger UI API documentation."
+website = "https://swagger.io/tools/swagger-ui/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)swagger-ui(?:-bundle|-standalone-preset)?(?:\.min)?\.js|swagger-ui-dist@(\d+\.\d+\.\d+)'
+version = "$1"
+[[plugin.match]]
+in = "title"
+regex = '^Swagger UI$'
+
+[[plugin]]
+name = "Jupyter"
+category = "Developer tools"
+description = "Jupyter Notebook, JupyterLab or JupyterHub."
+website = "https://jupyter.org/"
+implies = ["Python"]
+[[plugin.match]]
+in = "title"
+regex = '^(?:Home - )?(?:Jupyter(?:Hub| Notebook| Server)?|JupyterLab)$'
+[[plugin.match]]
+in = "body"
+regex = '<script id="jupyter-config-data"'
+
+[[plugin]]
+name = "Apache-Solr"
+category = "Databases"
+description = "Apache Solr admin UI."
+website = "https://solr.apache.org/"
+implies = ["Java"]
+[[plugin.match]]
+in = "title"
+regex = '^Solr Admin$'
+
+[[plugin]]
+name = "Outlook-Web-App"
+category = "Webmail"
+description = "Outlook on the web (Exchange)."
+website = "https://learn.microsoft.com/exchange/clients/outlook-on-the-web/outlook-on-the-web"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "header"
+name = "X-OWA-Version"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "body"
+regex = '/owa/auth/'
+
+[[plugin]]
+name = "SharePoint"
+category = "CMS"
+description = "Microsoft SharePoint."
+website = "https://www.microsoft.com/microsoft-365/sharepoint/collaboration"
+implies = ["ASP.NET"]
+[[plugin.match]]
+in = "header"
+name = "MicrosoftSharePointTeamServices"
+regex = '^\s*([\d.]+)'
+version = "$1"
+[[plugin.match]]
+in = "header"
+name = "SPRequestGuid"

@@ -1,0 +1,275 @@
+# Fixtures for rules/cms.toml.
+
+[[case]]
+name = "wordpress"
+headers = [
+  ["Server", "nginx/1.24.0"],
+  ["X-Powered-By", "PHP/8.2.15"],
+  ["Link", '<http://127.0.0.1/wp-json/>; rel="https://api.w.org/"'],
+  ["X-Pingback", "http://127.0.0.1/xmlrpc.php"],
+]
+body = '''<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Example Blog | Just another WordPress site</title>
+<meta name="generator" content="WordPress 6.4.3" />
+<link rel="stylesheet" id="wp-block-library-css" href="http://127.0.0.1/wp-includes/css/dist/block-library/style.min.css?ver=6.4.3" media="all" />
+<link rel="https://api.w.org/" href="http://127.0.0.1/wp-json/" />
+<script src="http://127.0.0.1/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="http://127.0.0.1/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+</head>
+<body class="home blog">
+<img src="http://127.0.0.1/wp-content/uploads/2024/01/header.jpg" alt="">
+</body></html>'''
+expect = ["WordPress=6.4.3", "PHP=8.2.15", "nginx=1.24.0", "jQuery=3.7.1", "jQuery-Migrate=3.4.1"]
+reject = ["Drupal", "Joomla"]
+
+[[case]]
+name = "wordpress-aggressive"
+aggression = 3
+body = '''<html><head><link rel="stylesheet" href="/wp-content/themes/twentytwentyfour/style.css"></head></html>'''
+expect = ["WordPress=6.5.2", "WordPress~login page", "PHP"]
+[[case.path]]
+path = "/feed/"
+headers = [["Content-Type", "application/rss+xml; charset=UTF-8"]]
+body = '''<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Example</title><generator>https://wordpress.org/?v=6.5.2</generator></channel></rss>'''
+[[case.path]]
+path = "/wp-login.php"
+body = '''<html><body class="login"><form name="loginform" id="loginform" action="/wp-login.php" method="post"><input type="text" name="log" id="user_login"><input type="password" name="pwd" id="user_pass"></form></body></html>'''
+
+[[case]]
+name = "wordpress-prerelease"
+body = '''<html><head><meta name="generator" content="WordPress 7.3-alpha-66027" /></head></html>'''
+expect = ["WordPress=7.3-alpha-66027"]
+
+[[case]]
+name = "woocommerce"
+body = '''<html><head><meta name="generator" content="WooCommerce 8.6.1" /><link rel="stylesheet" href="/wp-content/plugins/woocommerce/assets/css/woocommerce.css"></head><body class="home woocommerce-no-js"></body></html>'''
+expect = ["WooCommerce=8.6.1", "WordPress", "PHP"]
+
+[[case]]
+name = "drupal"
+headers = [["X-Generator", "Drupal 10 (https://www.drupal.org)"], ["X-Drupal-Cache", "HIT"], ["X-Drupal-Dynamic-Cache", "MISS"]]
+body = '''<!DOCTYPE html><html><head><meta name="Generator" content="Drupal 10 (https://www.drupal.org)" /><script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{}}</script></head><body><img src="/sites/default/files/logo.png"></body></html>'''
+expect = ["Drupal=10", "PHP", "X-Generator~Drupal 10"]
+
+[[case]]
+name = "drupal7-aggressive"
+aggression = 3
+body = '''<html><head><script>jQuery.extend(Drupal.settings, {"basePath":"\/"});</script></head></html>'''
+expect = ["Drupal=7.98"]
+[[case.path]]
+path = "/CHANGELOG.txt"
+headers = [["Content-Type", "text/plain"]]
+body = "\nDrupal 7.98, 2023-06-07\n-----------------------\n- Fixed things.\n"
+
+[[case]]
+name = "joomla"
+aggression = 3
+headers = [["Set-Cookie", "a1b2c3d4e5f6=abc; path=/; HttpOnly"]]
+body = '''<!DOCTYPE html><html><head><meta name="generator" content="Joomla! - Open Source Content Management" /><script src="/media/system/js/core.min.js?abc"></script></head></html>'''
+expect = ["Joomla=4.4.3", "PHP"]
+[[case.path]]
+path = "/administrator/manifests/files/joomla.xml"
+headers = [["Content-Type", "application/xml"]]
+body = '''<?xml version="1.0" encoding="UTF-8"?><extension type="file" method="upgrade"><name>files_joomla</name><version>4.4.3</version></extension>'''
+
+[[case]]
+name = "ghost"
+headers = [["X-Powered-By", "Express"], ["X-Ghost-Cache-Status", "HIT"]]
+body = '''<html><head><meta name="generator" content="Ghost 5.79"></head></html>'''
+expect = ["Ghost=5.79", "Node.js", "Express"]
+
+[[case]]
+name = "shopify"
+headers = [["X-ShopId", "12345678"], ["Powered-By", "Shopify"], ["Set-Cookie", "_shopify_y=abc; path=/"]]
+body = '''<html><head><link rel="stylesheet" href="//cdn.shopify.com/s/files/1/theme.css"><script>Shopify.theme = {"name":"Dawn"};</script></head></html>'''
+expect = ["Shopify~12345678"]
+
+[[case]]
+name = "wix"
+headers = [["X-Wix-Request-Id", "1700000000.123"]]
+body = '''<html><head><meta name="generator" content="Wix.com Website Builder"/><link rel="preload" href="https://static.wixstatic.com/media/a.png"></head></html>'''
+expect = ["Wix"]
+
+[[case]]
+name = "squarespace"
+headers = [["Server", "Squarespace"]]
+body = '''<html><!-- This is Squarespace. --><head><link rel="stylesheet" href="//static1.squarespace.com/static/a/site.css"></head></html>'''
+expect = ["Squarespace"]
+
+[[case]]
+name = "webflow"
+body = '''<html data-wf-page="65a1b2c3" data-wf-site="65a1b2c4"><head><meta content="Webflow" name="generator"/></head></html>'''
+expect = ["Webflow"]
+
+[[case]]
+name = "magento2"
+headers = [["X-Magento-Cache-Debug", "HIT"], ["X-Magento-Tags", "cms_p_2"]]
+body = '''<html><head><link rel="stylesheet" href="/static/version1700000000/frontend/Magento/luma/en_US/css/styles-m.css"><script type="text/x-magento-init">{}</script></head></html>'''
+expect = ["Magento~2", "PHP"]
+
+[[case]]
+name = "magento1"
+body = '''<html><head><script>Mage.Cookies.path = '/';</script></head></html>'''
+expect = ["Magento~1"]
+
+[[case]]
+name = "prestashop"
+headers = [["Set-Cookie", "PrestaShop-a1b2c3=def; path=/; httponly"]]
+body = '''<html><head><meta name="generator" content="PrestaShop" /><script>var prestashop = {"currency":{}};</script></head></html>'''
+expect = ["PrestaShop", "PHP"]
+
+[[case]]
+name = "opencart"
+headers = [["Set-Cookie", "OCSESSID=abc; path=/"]]
+body = '''<html><head><link href="catalog/view/theme/default/stylesheet/stylesheet.css" rel="stylesheet"></head></html>'''
+expect = ["OpenCart", "PHP"]
+
+[[case]]
+name = "bigcommerce"
+body = '''<html><head><link rel="stylesheet" href="https://cdn11.bigcommerce.com/s-abc/stencil/theme.css"></head></html>'''
+expect = ["BigCommerce"]
+
+[[case]]
+name = "typo3"
+body = '''<html><head><meta name="generator" content="TYPO3 CMS" /><link rel="stylesheet" href="/typo3temp/assets/css/a.css"></head></html>'''
+expect = ["TYPO3", "PHP"]
+
+[[case]]
+name = "umbraco"
+headers = [["X-Umbraco-Version", "8.18.8"]]
+body = '''<html><head><script src="/umbraco/lib/a.js"></script></head></html>'''
+expect = ["Umbraco=8.18.8", "ASP.NET"]
+
+[[case]]
+name = "dnn"
+headers = [["Set-Cookie", "dnn_IsMobile=False; path=/; HttpOnly"]]
+body = '''<html><!-- DNN Platform - http://www.dnnsoftware.com --><head><link href="/DesktopModules/HTML/module.css" rel="stylesheet"></head></html>'''
+expect = ["DNN", "ASP.NET"]
+
+[[case]]
+name = "concrete"
+body = '''<html><head><meta name="generator" content="Concrete CMS"><script>var CCM_DISPATCHER_FILENAME = "/index.php";</script></head></html>'''
+expect = ["Concrete-CMS", "PHP"]
+
+[[case]]
+name = "concrete5"
+body = '''<html><head><meta name="generator" content="concrete5 - 8.5.12"></head></html>'''
+expect = ["Concrete-CMS=8.5.12"]
+
+[[case]]
+name = "sitecore"
+headers = [["Set-Cookie", "SC_ANALYTICS_GLOBAL_COOKIE=abc; expires=Thu, 01 Jan 2099 00:00:00 GMT; path=/; HttpOnly"], ["Set-Cookie", "sxa_site=Home; path=/"]]
+body = '''<html><body><img src="/-/media/project/site/logo.png"></body></html>'''
+expect = ["Sitecore", "ASP.NET"]
+
+[[case]]
+name = "aem"
+body = '''<html><head><link rel="stylesheet" href="/etc.clientlibs/site/clientlibs/clientlib-base.min.css"></head><body><img src="/content/dam/site/hero.jpg"></body></html>'''
+expect = ["Adobe-Experience-Manager", "Java"]
+
+[[case]]
+name = "craft"
+headers = [["X-Powered-By", "Craft CMS"], ["Set-Cookie", "CRAFT_CSRF_TOKEN=abc; path=/; HttpOnly"], ["Set-Cookie", "CraftSessionId=def; path=/; HttpOnly"]]
+body = ""
+expect = ["Craft-CMS", "PHP"]
+
+[[case]]
+name = "statamic"
+headers = [["X-Powered-By", "Statamic"]]
+body = ""
+expect = ["Statamic", "Laravel", "PHP"]
+
+[[case]]
+name = "october"
+headers = [["Set-Cookie", "october_session=abc; path=/; httponly"]]
+body = ""
+expect = ["October-CMS", "Laravel"]
+
+[[case]]
+name = "grav"
+body = '''<html><head><meta name="generator" content="GravCMS" /></head></html>'''
+expect = ["Grav", "PHP"]
+
+[[case]]
+name = "plone"
+body = '''<html><head><meta name="generator" content="Plone - https://plone.org/" /></head></html>'''
+expect = ["Plone", "Python"]
+
+[[case]]
+name = "hubspot-cms"
+headers = [["X-HS-Hub-Id", "1234567"]]
+body = '''<html><head><meta name="generator" content="HubSpot"></head></html>'''
+expect = ["HubSpot-CMS~1234567"]
+
+[[case]]
+name = "bitrix"
+headers = [["X-Powered-CMS", "Bitrix Site Manager (abc)"], ["Set-Cookie", "BITRIX_SM_GUEST_ID=1; path=/"]]
+body = ""
+expect = ["Bitrix", "PHP"]
+
+[[case]]
+name = "strapi"
+headers = [["X-Powered-By", "Strapi <strapi.io>"]]
+body = '{"data":null}'
+expect = ["Strapi", "Node.js"]
+
+[[case]]
+name = "blogger"
+body = '''<html><head><meta content='blogger' name='generator'/><link href='https://www.blogger.com/static/v1/widgets/a.css' rel='stylesheet'/></head></html>'''
+expect = ["Blogger"]
+
+[[case]]
+name = "mediawiki"
+body = '''<!DOCTYPE html><html><head><meta name="generator" content="MediaWiki 1.41.0"/><link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="Wiki (en)"/><link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector"/></head></html>'''
+expect = ["MediaWiki=1.41.0", "PHP"]
+
+[[case]]
+name = "dokuwiki"
+headers = [["Set-Cookie", "DokuWiki=abc; path=/; HttpOnly"]]
+body = '''<html><head><meta name="generator" content="DokuWiki"/></head></html>'''
+expect = ["DokuWiki", "PHP"]
+
+[[case]]
+name = "confluence"
+headers = [["X-Confluence-Request-Time", "1700000000000"]]
+body = '''<html><head><meta name="confluence-base-url" content="http://127.0.0.1/wiki"></head><body><li class="print-only">Powered by <a href="https://www.atlassian.com/software/confluence">Atlassian Confluence</a> <span id='footer-build-information'>7.19.17</span></li></body></html>'''
+expect = ["Confluence=7.19.17", "Java"]
+
+[[case]]
+name = "jira"
+body = '''<html><head><meta name="application-name" content="JIRA" data-name="jira" data-version="9.12.2"><title>System Dashboard - Jira</title></head></html>'''
+expect = ["Jira=9.12.2", "Java"]
+
+[[case]]
+name = "discourse"
+body = '''<html><head><meta name="generator" content="Discourse 3.2.0.beta4 - https://github.com/discourse/discourse version abc"></head></html>'''
+expect = ["Discourse=3.2.0.beta4", "Ruby-on-Rails", "Ruby"]
+
+[[case]]
+name = "phpbb"
+headers = [["Set-Cookie", "phpbb3_abc_u=1; path=/; HttpOnly"], ["Set-Cookie", "phpbb3_abc_sid=def; path=/; HttpOnly"]]
+body = '''<html><body><p class="copyright">Powered by <a href="https://www.phpbb.com/">phpBB</a>&reg; Forum Software &copy; phpBB Limited</p></body></html>'''
+expect = ["phpBB", "PHP"]
+
+[[case]]
+name = "vbulletin"
+headers = [["Set-Cookie", "bblastvisit=1700000000; path=/; HttpOnly"]]
+body = '''<html><head><meta name="generator" content="vBulletin 5.7.5" /></head></html>'''
+expect = ["vBulletin=5.7.5", "PHP"]
+
+[[case]]
+name = "xenforo"
+headers = [["Set-Cookie", "xf_csrf=abc; path=/; secure"]]
+body = '''<!DOCTYPE html><html id="XF" lang="en-US" dir="LTR" data-app="public"></html>'''
+expect = ["XenForo", "PHP"]
+
+[[case]]
+name = "moodle"
+headers = [["Set-Cookie", "MoodleSession=abc; path=/; HttpOnly"]]
+body = '''<html><head><script>//<![CDATA[
+M.cfg = {"wwwroot":"http:\/\/127.0.0.1","sesskey":"x"};
+//]]></script></head></html>'''
+expect = ["Moodle", "PHP"]

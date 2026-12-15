@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whatweb-rs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 0.8rem; overflow-x: auto; border-radius: 4px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .badges img { height: 20px; vertical-align: middle; margin: 2px; border-radius: 0; }
+  table { border-collapse: collapse; }
+  td { padding: 4px; vertical-align: top; }
+  h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>whatweb-rs</h1>
+<p class="badges">
+<a href="https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml"><img src="https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml/badge.svg" alt="Build"></a>
+<a href="https://rangertaha.github.io/whatweb-rs/"><img src="https://img.shields.io/endpoint?url=https://rangertaha.github.io/whatweb-rs/coverage.json" alt="Coverage"></a>
+<a href="https://github.com/rangertaha/whatweb-rs/releases/latest"><img src="https://img.shields.io/github/v/release/rangertaha/whatweb-rs" alt="Release"></a>
+<a href="https://crates.io/crates/whatweb-rs"><img src="https://img.shields.io/crates/v/whatweb-rs.svg" alt="crates.io"></a>
+<a href="https://rangertaha.github.io/whatweb-rs/"><img src="https://img.shields.io/badge/docs-site-blue.svg" alt="Docs"></a>
+<a href="https://github.com/rangertaha/whatweb-rs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"></a>
+<a href="https://deps.rs/repo/github/rangertaha/whatweb-rs"><img src="https://deps.rs/repo/github/rangertaha/whatweb-rs/status.svg" alt="Dependencies"></a>
+<a href="https://github.com/rangertaha/whatweb-rs/releases"><img src="https://img.shields.io/github/downloads/rangertaha/whatweb-rs/total" alt="Downloads"></a>
+<a href="https://github.com/rangertaha/whatweb-rs/stargazers"><img src="https://img.shields.io/github/stars/rangertaha/whatweb-rs" alt="Stars"></a>
+</p>
+
+<p>Identifies the technologies a website runs from its responses, in the
+spirit of WhatWeb: web and application servers, languages and frameworks,
+CMSs and shops, JavaScript libraries, CDNs, WAFs and hosting, analytics and
+other third-party scripts, security headers that are set or missing, and
+cookie flags. The 262 built-in plugins are TOML rules, and you can add your
+own with <code>--rules-dir</code>.</p>
+
+<p>It is for finding out what your own sites run: an inventory of servers,
+CMS versions and third-party scripts across your hosts. Only scan sites you
+own or are allowed to test.</p>
+
+<img src="images/usage.png" alt="whatweb-rs scanning local fixtures">
+
+<h2>Install</h2>
+<p>From the <a href="https://github.com/rangertaha/whatweb-rs/releases">Releases</a> page, for x86_64 or aarch64 (static binaries):</p>
+<pre>sudo dpkg -i whatweb-rs_0.1.0-1_amd64.deb      # or _arm64.deb
+sudo rpm -i whatweb-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm</pre>
+<p>From crates.io or source:</p>
+<pre>cargo install whatweb-rs
+# or
+git clone https://github.com/rangertaha/whatweb-rs &amp;&amp; cd whatweb-rs &amp;&amp; cargo build --release</pre>
+
+<h2>Usage</h2>
+<pre>$ whatweb-rs example.com                         # one request plus redirects
+$ whatweb-rs -a 3 https://intranet.example.com/  # also known paths, favicon, certificate
+$ whatweb-rs -i hosts.txt -t 10 --wait 1 --log-json inventory.json
+$ whatweb-rs -v https://shop.example.com/        # verbose plugin details
+$ whatweb-rs -p WordPress,PHP -i hosts.txt       # only some plugins
+$ whatweb-rs --rules-dir ./my-rules example.com  # add your own rules
+$ whatweb-rs -l                                  # list plugins
+$ whatweb-rs -I nginx                            # plugin details</pre>
+
+<h2>Writing rules</h2>
+<pre>[[plugin]]
+name = "Inventory-App"
+category = "Internal"
+[[plugin.match]]
+in = "header"
+name = "X-Inventory-Version"
+regex = '^([\d.]+)'
+version = "$1"</pre>
+<p>Matches look in the status, headers (or their absence), cookies, meta
+tags, the title, the body, script and link URLs, the favicon (mmh3 or MD5),
+the TLS certificate, or extra paths fetched at aggression 3. See the README
+for every key.</p>
+
+<h2>Compared with WhatWeb</h2>
+<p>On the 176 fixture cases of the test suite, whatweb-rs finds 429 of the
+470 technologies WhatWeb 0.6.2 reports (91%); most of the rest are
+WhatWeb's <code>Script</code> plugin, which has no counterpart. whatweb-rs
+also reports security headers, missing headers and cookie flags that WhatWeb
+doesn't. Run <code>make compare</code> to repeat it; the README has the
+details.</p>
+
+<p>The source, CHANGELOG and contributing notes are on
+<a href="https://github.com/rangertaha/whatweb-rs">GitHub</a>.</p>
+</body>
+</html>
