@@ -6,6 +6,11 @@ status = 403
 headers = [["Server", "Jetty(10.0.20)"], ["X-Jenkins", "2.440.1"], ["X-Hudson", "1.395"], ["X-Jenkins-Session", "abc"], ["Set-Cookie", "JSESSIONID.1a2b3c4d=node0abc.node0; Path=/; HttpOnly"]]
 body = '''<html><head><meta http-equiv="refresh" content="1;url=/login?from=%2F"/></head><body>Authentication required</body></html>'''
 expect = ["Jenkins=2.440.1", "Jetty=10.0.20", "Java"]
+[[case.path]]
+path = "/login"
+status = 200
+headers = [["Server", "Jetty(10.0.20)"], ["X-Jenkins", "2.440.1"]]
+body = '''<!DOCTYPE html><html><head><title>Sign in [Jenkins]</title></head><body><form method="post" name="login" action="j_spring_security_check"><input type="password" name="j_password"></form></body></html>'''
 
 [[case]]
 name = "grafana"

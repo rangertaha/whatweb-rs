@@ -52,6 +52,8 @@ pub struct PageResult {
     pub status: u16,
     pub reason: String,
     pub ip: Option<String>,
+    /// The page title, if it has one.
+    pub title: Option<String>,
     pub plugins: Vec<Detection>,
 }
 
@@ -194,6 +196,7 @@ pub fn scan(target: &str, rules: &RuleSet, f: &dyn Fetcher, s: &Settings) -> Rep
             status: resp.status,
             reason: resp.reason.clone(),
             ip: f.ip(&url),
+            title: page.title.clone(),
             plugins: found,
         });
         match next {

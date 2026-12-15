@@ -115,13 +115,7 @@ pub fn verbose(p: &PageResult, rules: &RuleSet, color: bool) -> String {
         paint(&p.url, BLUE, color)
     ));
     s.push_str(&format!("Status    : {}\n", status_text(p)));
-    let title = p
-        .plugins
-        .iter()
-        .find(|d| d.name == "Title")
-        .and_then(|d| d.strings.first())
-        .map(String::as_str)
-        .unwrap_or("<None>");
+    let title = p.title.as_deref().unwrap_or("<None>");
     s.push_str(&format!("Title     : {title}\n"));
     s.push_str(&format!(
         "IP        : {}\n",
@@ -358,6 +352,7 @@ mod tests {
             status: 200,
             reason: "OK".into(),
             ip: Some("127.0.0.1".into()),
+            title: Some("Hi & <bye>".into()),
             plugins: vec![
                 det("HTTPServer", &[], &["nginx/1.25.3"]),
                 det("nginx", &["1.25.3"], &[]),
@@ -417,6 +412,7 @@ mod tests {
         let mut p = page();
         p.plugins.clear();
         p.ip = None;
+        p.title = None;
         let v = verbose(&p, &rules, true);
         assert!(v.contains("Title     : <None>"));
         assert!(v.contains("IP        : <Unknown>"));
