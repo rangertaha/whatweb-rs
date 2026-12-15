@@ -1,0 +1,188 @@
+# Fixtures for rules/frameworks.toml.
+
+[[case]]
+name = "php"
+headers = [["Server", "Apache/2.4.58 (Debian)"], ["X-Powered-By", "PHP/8.2.12"], ["Set-Cookie", "PHPSESSID=0123456789abcdef; path=/"]]
+body = "<html><head><title>Login</title></head></html>"
+expect = ["PHP=8.2.12", "Apache=2.4.58", "Cookies~PHPSESSID"]
+
+[[case]]
+name = "aspnet"
+headers = [
+  ["Server", "Microsoft-IIS/8.5"],
+  ["X-Powered-By", "ASP.NET"],
+  ["X-AspNet-Version", "4.0.30319"],
+  ["X-AspNetMvc-Version", "5.2"],
+  ["Set-Cookie", "ASP.NET_SessionId=abc; path=/; HttpOnly"],
+  ["Set-Cookie", ".ASPXAUTH=def; path=/"],
+]
+body = '''<html><body><form method="post" action="./"><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTk=" /><input name="__RequestVerificationToken" type="hidden" value="x" /></form></body></html>'''
+expect = ["ASP.NET=4.0.30319", "ASP.NET-MVC=5.2", "Microsoft-IIS=8.5"]
+
+[[case]]
+name = "blazor"
+body = '''<!DOCTYPE html><html><body><div id="app">Loading...</div><script src="_framework/blazor.webassembly.js"></script></body></html>'''
+expect = ["Blazor", "ASP.NET"]
+
+[[case]]
+name = "express"
+headers = [["X-Powered-By", "Express"], ["Content-Type", "text/html; charset=utf-8"]]
+body = '''<!DOCTYPE html><html><head><title>Error</title></head><body><pre>Cannot GET /</pre></body></html>'''
+expect = ["Express", "Node.js"]
+
+[[case]]
+name = "node-banner"
+headers = [["Server", "Node.js/v20.11.0"]]
+body = ""
+expect = ["Node.js=20.11.0"]
+
+[[case]]
+name = "django"
+headers = [["Server", "gunicorn"], ["Set-Cookie", "csrftoken=abc; expires=Thu, 01 Jan 2099 00:00:00 GMT; Max-Age=31449600; Path=/; SameSite=Lax"], ["Set-Cookie", "django_language=en; Path=/"]]
+body = '''<html><head><title>Log in | Django site admin</title></head><body><form method="post"><input type="hidden" name="csrfmiddlewaretoken" value="xyz"></form></body></html>'''
+expect = ["Django", "Python", "Gunicorn"]
+
+[[case]]
+name = "django-debug"
+status = 404
+body = '''<!DOCTYPE html><html><body><p>You're seeing this error because you have <code>DEBUG = True</code> in your Django settings file. Change that to <code>False</code>, and Django will display a standard 404 page.</p></body></html>'''
+expect = ["Django~DEBUG = True"]
+
+[[case]]
+name = "rails"
+headers = [["X-Runtime", "0.012345"], ["Set-Cookie", "_myapp_session=abc; path=/; HttpOnly; SameSite=Lax"]]
+body = '''<!DOCTYPE html><html><head><title>MyApp</title><meta name="csrf-param" content="authenticity_token" /><meta name="csrf-token" content="xyz" /></head></html>'''
+expect = ["Ruby-on-Rails", "Ruby"]
+
+[[case]]
+name = "laravel"
+headers = [["Set-Cookie", "XSRF-TOKEN=eyJpdiI6; expires=Thu, 01 Jan 2099 00:00:00 GMT; Max-Age=7200; path=/; samesite=lax"], ["Set-Cookie", "laravel_session=eyJpdiI6; path=/; httponly; samesite=lax"]]
+body = "<html><head><title>Laravel</title></head></html>"
+expect = ["Laravel", "PHP"]
+
+[[case]]
+name = "symfony"
+headers = [["X-Debug-Token", "a1b2c3"], ["X-Debug-Token-Link", "http://127.0.0.1/_profiler/a1b2c3"], ["Set-Cookie", "sf_redirect=%7B%7D; path=/; httponly"]]
+body = '''<html><body><div id="sfwdta1b2c3" class="sf-toolbar sf-display-none" role="region"></div></body></html>'''
+expect = ["Symfony~profiler", "Symfony~toolbar", "PHP"]
+
+[[case]]
+name = "codeigniter"
+headers = [["Set-Cookie", "ci_session=abc; path=/; HttpOnly"]]
+body = ""
+expect = ["CodeIgniter", "PHP"]
+
+[[case]]
+name = "cakephp"
+headers = [["Set-Cookie", "CAKEPHP=abc; path=/; HttpOnly"]]
+body = ""
+expect = ["CakePHP", "PHP"]
+
+[[case]]
+name = "yii"
+headers = [["Set-Cookie", "_csrf=abc; path=/; HttpOnly"]]
+body = '''<html><head><meta name="csrf-param" content="_csrf"></head><body><script src="/assets/a1b2/yii.js"></script></body></html>'''
+expect = ["Yii", "PHP"]
+
+[[case]]
+name = "yii1"
+headers = [["Set-Cookie", "YII_CSRF_TOKEN=abc; path=/"]]
+body = ""
+expect = ["Yii"]
+
+[[case]]
+name = "spring-boot"
+status = 404
+headers = [["Content-Type", "text/html;charset=UTF-8"], ["X-Application-Context", "application:8080"]]
+body = '''<html><body><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p></body></html>'''
+expect = ["Spring~Spring Boot", "Java"]
+
+[[case]]
+name = "spring-actuator"
+aggression = 3
+headers = [["Set-Cookie", "JSESSIONID=ABC123; Path=/; HttpOnly"], ["X-Application-Context", "app"]]
+body = "<html><head><title>Orders</title></head></html>"
+expect = ["Spring~actuator exposed", "Java"]
+[[case.path]]
+path = "/actuator/health"
+headers = [["Content-Type", "application/vnd.spring-boot.actuator.v3+json"]]
+body = '{"status":"UP"}'
+
+[[case]]
+name = "java-headers"
+headers = [["X-Powered-By", "Servlet/3.1 JSP/2.3"]]
+body = ""
+expect = ["Java~Servlet/3.1"]
+
+[[case]]
+name = "coldfusion"
+headers = [["Set-Cookie", "CFID=1234; path=/"], ["Set-Cookie", "CFTOKEN=5678; path=/"]]
+body = ""
+expect = ["ColdFusion"]
+
+[[case]]
+name = "phoenix"
+body = '''<html><body><div id="phx-F1" data-phx-main data-phx-session="SFMyNTY" data-phx-static="x"></div></body></html>'''
+expect = ["Phoenix"]
+
+[[case]]
+name = "nextjs"
+headers = [["X-Powered-By", "Next.js"], ["X-Nextjs-Cache", "HIT"]]
+body = '''<!DOCTYPE html><html><head><script src="/_next/static/chunks/main-abc.js" defer=""></script></head><body><div id="__next"></div><script id="__NEXT_DATA__" type="application/json">{"props":{}}</script></body></html>'''
+expect = ["Next.js", "React", "Node.js"]
+
+[[case]]
+name = "nuxt"
+body = '''<!DOCTYPE html><html><head><link rel="modulepreload" href="/_nuxt/entry.abc.js"></head><body><div id="__nuxt"></div><script>window.__NUXT__={}</script><script src="/_nuxt/app.js"></script></body></html>'''
+expect = ["Nuxt", "Vue.js"]
+
+[[case]]
+name = "gatsby"
+body = '''<!DOCTYPE html><html><head><meta name="generator" content="Gatsby 5.13.3"/></head><body><div id="___gatsby"></div></body></html>'''
+expect = ["Gatsby=5.13.3", "React"]
+
+[[case]]
+name = "sveltekit"
+body = '''<!doctype html><html><body data-sveltekit-preload-data="hover"><div style="display: contents"></div><script>__sveltekit_1abc = {}</script></body></html>'''
+expect = ["SvelteKit", "Svelte"]
+
+[[case]]
+name = "remix"
+body = '''<!DOCTYPE html><html><body><script>window.__remixContext = {"url":"/"};</script></body></html>'''
+expect = ["Remix", "React"]
+
+[[case]]
+name = "astro"
+body = '''<!DOCTYPE html><html><head><meta name="generator" content="Astro v4.4.0"></head><body><astro-island uid="1"></astro-island></body></html>'''
+expect = ["Astro=4.4.0"]
+
+[[case]]
+name = "hugo"
+body = '''<html><head><meta name="generator" content="Hugo 0.123.7"></head></html>'''
+expect = ["Hugo=0.123.7"]
+
+[[case]]
+name = "jekyll"
+body = '''<html><head><meta name="generator" content="Jekyll v4.3.3" /></head></html>'''
+expect = ["Jekyll=4.3.3"]
+
+[[case]]
+name = "docusaurus"
+body = '''<html><head><meta name="generator" content="Docusaurus v3.1.1"></head></html>'''
+expect = ["Docusaurus=3.1.1", "React"]
+
+[[case]]
+name = "mkdocs"
+body = '''<html><head><meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.13"></head></html>'''
+expect = ["MkDocs=1.5.3"]
+
+[[case]]
+name = "sphinx"
+body = '''<html><body><div class="footer">&#169;2024, Example. Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.</div></body></html>'''
+expect = ["Sphinx=7.2.6"]
+
+[[case]]
+name = "mod-perl"
+headers = [["Server", "Apache/2.4.62 (Unix) mod_perl/2.0.13 Perl/v5.36.0"]]
+body = ""
+expect = ["Perl=5.36.0", "Apache=2.4.62"]

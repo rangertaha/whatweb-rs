@@ -1,0 +1,63 @@
+# Fixtures for rules/analytics.toml: one page with the usual embed
+# snippets.
+
+[[case]]
+name = "analytics-page"
+body = '''<!DOCTYPE html>
+<html><head>
+<title>Shop</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ABC123XYZ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ABC123XYZ');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K9X2M3P');</script>
+<script src="https://www.google-analytics.com/analytics.js"></script>
+<script>var _paq = window._paq = window._paq || []; _paq.push(['trackPageView']);</script>
+<script src="https://stats.example.test/matomo.js"></script>
+<script defer data-domain="example.test" src="https://plausible.io/js/script.js"></script>
+<script src="https://cdn.usefathom.com/script.js" data-site="ABCDEFG" defer></script>
+<script>(function(h,o,t,j,a,r){h._hjSettings={hjid:3456789,hjsv:6};r.src='https://static.hotjar.com/c/hotjar-'+h._hjSettings.hjid+'.js?sv=';})(window,document);</script>
+<script>!function(f,b,e,v,n,t,s){t.src='https://connect.facebook.net/en_US/fbevents.js';}(window, document,'script'); fbq('init', '123456789012345');</script>
+<script>analytics.load("x"); var s="https://cdn.segment.com/analytics.js/v1/abc/analytics.min.js";</script>
+<script src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"></script>
+<script>window.heap=window.heap||[];heap.load("1234567890");</script>
+<script src="https://cdn.amplitude.com/libs/analytics-browser-2.5.0-min.js.gz"></script>
+<script>(function(c,l,a,r,i,t,y){t.src="https://www.clarity.ms/tag/"+i;})(window, document, "clarity", "script", "abc123");</script>
+<script>(function(m,e,t,r,i,k,a){k.src=r})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");</script>
+<script src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+<script id="hs-script-loader" async defer src="//js.hs-scripts.com/4567890.js"></script>
+<script>_linkedin_partner_id = "123"; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123"></script>
+<script src="https://cdn.optimizely.com/js/12345678.js"></script>
+<script>window.intercomSettings = {}; s.src='https://widget.intercom.io/widget/abc123';</script>
+<script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=abc"></script>
+<script>t.src = "https://js.driftt.com/include/1700000000/abc.js";</script>
+<script>window.$crisp=[];d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";</script>
+<script>s1.src='https://embed.tawk.to/abc/default';</script>
+<script>window.NREUM||(NREUM={});</script>
+<script src="https://browser.sentry-cdn.com/7.101.1/bundle.min.js" crossorigin="anonymous"></script>
+<script src="https://www.datadoghq-browser-agent.com/us1/v5/datadog-rum.js"></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=test"></script>
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="abc"></script>
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"></script>
+</head><body></body></html>'''
+expect = [
+  "Google-Analytics~G-ABC123XYZ", "Google-Tag-Manager~GTM-K9X2M3P", "Matomo", "Plausible", "Fathom",
+  "Hotjar~3456789", "Facebook-Pixel~123456789012345", "Segment", "Mixpanel", "Heap", "Amplitude",
+  "Microsoft-Clarity", "Yandex-Metrica", "Simple-Analytics", "HubSpot~4567890",
+  "LinkedIn-Insight-Tag", "Google-AdSense", "Optimizely~12345678", "Intercom", "Zendesk", "Drift",
+  "Crisp", "Tawk.to", "New-Relic", "Sentry=7.101.1", "Datadog-RUM", "reCAPTCHA", "hCaptcha",
+  "Cloudflare-Turnstile", "Stripe~v3", "PayPal", "Cookiebot", "OneTrust",
+]
+
+[[case]]
+name = "analytics-gtm-noscript"
+body = '''<html><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ABCD12" height="0" width="0"></iframe></noscript><script src="https://js.sentry-cdn.com/abc.min.js"></script></body></html>'''
+expect = ["Google-Tag-Manager~GTM-ABCD12", "Sentry"]
+
+[[case]]
+name = "cloudflare-web-analytics"
+body = '''<html><body><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "abc"}'></script></body></html>'''
+expect = ["Cloudflare-Web-Analytics"]

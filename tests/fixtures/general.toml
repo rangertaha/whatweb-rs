@@ -1,0 +1,60 @@
+# Fixtures for rules/general.toml. Each case is the response served at /
+# (plus any extra paths); `expect` lists plugins that must be found, as
+# Name, Name=version or Name~part-of-a-string.
+
+[[case]]
+name = "general-page"
+headers = [
+  ["Server", "ExampleHTTPd/2.4"],
+  ["X-Powered-By", "InHouseFramework"],
+  ["X-Generator", "SiteBuilder 3"],
+  ["Via", "1.1 proxy.example.test"],
+  ["X-UA-Compatible", "IE=edge"],
+  ["X-Request-Trace", "abc123"],
+  ["Set-Cookie", "sid=abc123; Path=/; HttpOnly"],
+  ["Set-Cookie", "theme=dark; Path=/"],
+]
+body = '''<!DOCTYPE html>
+<html><head>
+<title>Example Intranet</title>
+<meta name="generator" content="SiteBuilder 3">
+<meta name="author" content="Web Team">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Example Intranet">
+</head><body>
+<p>Questions? Write to webmaster@example.test.</p>
+<form method="post"><input type="text" name="user"><input type="password" name="pass"></form>
+</body></html>'''
+expect = [
+  "HTTPServer~ExampleHTTPd/2.4", "Title~Example Intranet", "MetaGenerator~SiteBuilder 3",
+  "X-Powered-By~InHouseFramework", "X-Generator~SiteBuilder 3", "Via-Proxy~proxy.example.test",
+  "X-UA-Compatible~IE=edge", "UncommonHeaders~x-request-trace", "Cookies~sid", "Cookies~theme",
+  "HttpOnly~sid", "Email~webmaster@example.test", "HTML5", "Open-Graph-Protocol~website",
+  "Meta-Author~Web Team", "PasswordField",
+]
+reject = ["WordPress", "nginx", "Apache"]
+
+[[case]]
+name = "general-redirect"
+status = 301
+headers = [["Location", "/files/"]]
+body = ""
+expect = ["RedirectLocation~/files/", "Index-Of~/files/"]
+[[case.path]]
+path = "/files/"
+body = '''<html><head><title>Index of /files/</title></head><body><h1>Index of /files/</h1></body></html>'''
+
+[[case]]
+name = "general-meta-refresh"
+body = '''<html><head><meta http-equiv="refresh" content="0; url=/welcome"><meta http-equiv="X-UA-Compatible" content="IE=11"></head></html>'''
+expect = ["Meta-Refresh-Redirect~/welcome", "X-UA-Compatible~IE=11"]
+[[case.path]]
+path = "/welcome"
+body = "<html><head><title>Welcome</title></head></html>"
+
+[[case]]
+name = "general-auth"
+status = 401
+headers = [["WWW-Authenticate", 'Basic realm="Staff only"']]
+body = "Unauthorized"
+expect = ["WWW-Authenticate~Basic", "WWW-Authenticate~Staff only"]
