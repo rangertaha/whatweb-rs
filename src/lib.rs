@@ -1,8 +1,10 @@
 //! whatweb-rs: identifies the technologies a website runs from its
 //! responses, with data-driven rules in the spirit of WhatWeb.
 //!
-//! The parts: [`rules`] loads and checks the TOML rule files and
-//! [`engine`] runs them over a response.
+//! The parts: [`rules`] loads and checks the TOML rule files, [`engine`]
+//! runs them over a response, [`scan`] fetches a target (redirects and,
+//! at higher aggression, extra paths) through [`http`], and [`output`]
+//! writes the brief, verbose, JSON and XML formats.
 //!
 //! ```
 //! use std::collections::HashMap;
@@ -25,8 +27,13 @@
 //! assert_eq!(nginx.versions, vec!["1.25.3"]);
 //! ```
 
+pub mod cli;
 pub mod engine;
 pub mod hash;
 pub mod html;
+pub mod http;
+pub mod output;
 pub mod rules;
+pub mod scan;
+pub mod tls;
 pub mod url;
