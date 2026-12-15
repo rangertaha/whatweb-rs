@@ -1,0 +1,249 @@
+# Security headers and cookie flags: which protections a response sets and
+# which common ones it leaves out. Written for whatweb-rs (MIT) from the
+# header definitions in the HTTP, Fetch and CSP specifications.
+
+[[plugin]]
+name = "Strict-Transport-Security"
+category = "Security headers"
+description = "HSTS: browsers will only use HTTPS for this host."
+website = "https://www.rfc-editor.org/rfc/rfc6797"
+[[plugin.match]]
+in = "header"
+name = "Strict-Transport-Security"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "Content-Security-Policy"
+category = "Security headers"
+description = "A Content Security Policy is enforced."
+website = "https://www.w3.org/TR/CSP3/"
+[[plugin.match]]
+in = "header"
+name = "Content-Security-Policy"
+[[plugin.match]]
+in = "meta"
+name = "content-security-policy"
+
+[[plugin]]
+name = "Content-Security-Policy-Report-Only"
+category = "Security headers"
+description = "A Content Security Policy in report-only mode: violations are reported, not blocked."
+website = "https://www.w3.org/TR/CSP3/"
+[[plugin.match]]
+in = "header"
+name = "Content-Security-Policy-Report-Only"
+
+[[plugin]]
+name = "X-Frame-Options"
+category = "Security headers"
+description = "Whether the page may be framed (clickjacking protection)."
+[[plugin.match]]
+in = "header"
+name = "X-Frame-Options"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "X-Content-Type-Options"
+category = "Security headers"
+description = "Stops browsers from guessing content types."
+[[plugin.match]]
+in = "header"
+name = "X-Content-Type-Options"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "X-XSS-Protection"
+category = "Security headers"
+description = "The legacy XSS filter header; modern browsers ignore it."
+[[plugin.match]]
+in = "header"
+name = "X-XSS-Protection"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "Referrer-Policy"
+category = "Security headers"
+description = "How much of the URL is sent as the Referer."
+[[plugin.match]]
+in = "header"
+name = "Referrer-Policy"
+regex = '^\s*(\S.{0,79})'
+string = "$1"
+[[plugin.match]]
+in = "meta"
+name = "referrer"
+regex = '^\s*(\S.{0,79})'
+string = "$1"
+
+[[plugin]]
+name = "Permissions-Policy"
+category = "Security headers"
+description = "Limits browser features (camera, geolocation and so on) for the page."
+[[plugin.match]]
+in = "header"
+name = "Permissions-Policy"
+[[plugin.match]]
+in = "header"
+name = "Feature-Policy"
+
+[[plugin]]
+name = "Cross-Origin-Opener-Policy"
+category = "Security headers"
+description = "COOP: isolates the page's browsing context from cross-origin windows."
+[[plugin.match]]
+in = "header"
+name = "Cross-Origin-Opener-Policy"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "Cross-Origin-Embedder-Policy"
+category = "Security headers"
+description = "COEP: what cross-origin resources the page may load."
+[[plugin.match]]
+in = "header"
+name = "Cross-Origin-Embedder-Policy"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "Cross-Origin-Resource-Policy"
+category = "Security headers"
+description = "CORP: who may load this resource."
+[[plugin.match]]
+in = "header"
+name = "Cross-Origin-Resource-Policy"
+regex = '^\s*(\S.{0,59})'
+string = "$1"
+
+[[plugin]]
+name = "Access-Control-Allow-Origin"
+category = "Security headers"
+description = "CORS: which origins may read the response. * allows any."
+[[plugin.match]]
+in = "header"
+name = "Access-Control-Allow-Origin"
+regex = '^\s*(\S.{0,119})'
+string = "$1"
+
+[[plugin]]
+name = "Missing-Header"
+category = "Security headers"
+description = "Common security headers a 200 response leaves out. HSTS is only checked over HTTPS."
+[[plugin.match]]
+in = "header"
+name = "Content-Security-Policy"
+absent = true
+status = [200]
+string = "Content-Security-Policy"
+[[plugin.match]]
+in = "header"
+name = "X-Frame-Options"
+absent = true
+status = [200]
+string = "X-Frame-Options"
+[[plugin.match]]
+in = "header"
+name = "X-Content-Type-Options"
+absent = true
+status = [200]
+string = "X-Content-Type-Options"
+[[plugin.match]]
+in = "header"
+name = "Referrer-Policy"
+absent = true
+status = [200]
+string = "Referrer-Policy"
+[[plugin.match]]
+in = "header"
+name = "Strict-Transport-Security"
+absent = true
+status = [200]
+scheme = "https"
+string = "Strict-Transport-Security"
+
+[[plugin]]
+name = "Cookie-Without-HttpOnly"
+category = "Security headers"
+description = "Cookies scripts can read, because HttpOnly is not set."
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*([^=;\s]+)='
+not = '(?i);\s*httponly\b'
+string = "$1"
+
+[[plugin]]
+name = "Cookie-Without-Secure"
+category = "Security headers"
+description = "Cookies set over HTTPS without the Secure flag, so they can also go over plain HTTP."
+[[plugin.match]]
+in = "set-cookie"
+scheme = "https"
+regex = '^\s*([^=;\s]+)='
+not = '(?i);\s*secure\b'
+string = "$1"
+
+[[plugin]]
+name = "Cookie-Without-SameSite"
+category = "Security headers"
+description = "Cookies without a SameSite attribute."
+[[plugin.match]]
+in = "set-cookie"
+regex = '^\s*([^=;\s]+)='
+not = '(?i);\s*samesite\s*='
+string = "$1"
+
+[[plugin]]
+name = "Version-Disclosure"
+category = "Security headers"
+description = "Headers that give away exact software versions."
+[[plugin.match]]
+in = "header"
+name = "Server"
+regex = '([A-Za-z][\w.-]*/\d+(?:\.\d+)+[\w.-]*)'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-Powered-By"
+regex = '([A-Za-z][\w.-]*/\d+(?:\.\d+)+[\w.-]*)'
+string = "$1"
+[[plugin.match]]
+in = "header"
+name = "X-AspNet-Version"
+regex = '^\s*(\S+)'
+string = "X-AspNet-Version: $1"
+[[plugin.match]]
+in = "header"
+name = "X-AspNetMvc-Version"
+regex = '^\s*(\S+)'
+string = "X-AspNetMvc-Version: $1"
+
+[[plugin]]
+name = "Mixed-Content"
+category = "Security headers"
+description = "An HTTPS page that loads scripts or stylesheets over plain HTTP."
+[[plugin.match]]
+in = "script"
+scheme = "https"
+regex = '^(http://.{1,100})'
+string = "$1"
+[[plugin.match]]
+in = "link"
+scheme = "https"
+regex = '^(http://.{1,100}\.css\b.*)'
+string = "$1"
+
+[[plugin]]
+name = "Security-Txt"
+category = "Security headers"
+description = "A security.txt file (RFC 9116) with a contact for vulnerability reports. Fetched at aggression 4."
+website = "https://www.rfc-editor.org/rfc/rfc9116"
+[[plugin.match]]
+in = "url"
+path = "/.well-known/security.txt"
+regex = '(?im)^\s*contact:\s*(\S+)'
+string = "$1"

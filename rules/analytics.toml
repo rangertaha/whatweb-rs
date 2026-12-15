@@ -1,0 +1,340 @@
+# Analytics, tag managers, chat widgets, monitoring, captchas, payments and
+# consent tools, from the script hosts their embed snippets load. Written
+# for whatweb-rs (MIT).
+
+[[plugin]]
+name = "Google-Analytics"
+category = "Analytics"
+description = "Google Analytics, with the measurement ID when it is in the page."
+website = "https://marketingplatform.google.com/about/analytics/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)google-analytics\.com/(?:analytics|ga|urchin)\.js'
+[[plugin.match]]
+in = "script"
+regex = '(?i)googletagmanager\.com/gtag/js\?id=((?:G|UA|AW)-[\w-]+)'
+string = "$1"
+[[plugin.match]]
+in = "body"
+regex = '''gtag\(\s*['"]config['"]\s*,\s*['"]((?:G|UA)-[\w-]+)'''
+string = "$1"
+
+[[plugin]]
+name = "Google-Tag-Manager"
+category = "Tag managers"
+description = "Google Tag Manager."
+website = "https://tagmanager.google.com/"
+[[plugin.match]]
+in = "body"
+regex = 'googletagmanager\.com/(?:gtm\.js|ns\.html)\?id=(GTM-[A-Z0-9]+)'
+string = "$1"
+[[plugin.match]]
+in = "body"
+regex = '''['"](GTM-[A-Z0-9]{4,})['"]'''
+string = "$1"
+
+[[plugin]]
+name = "Matomo"
+category = "Analytics"
+description = "Matomo (formerly Piwik)."
+website = "https://matomo.org/"
+[[plugin.match]]
+in = "body"
+regex = '\b_paq\.push\('
+[[plugin.match]]
+in = "script"
+regex = '(?i)/(?:matomo|piwik)\.js'
+
+[[plugin]]
+name = "Plausible"
+category = "Analytics"
+description = "Plausible Analytics."
+website = "https://plausible.io/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)plausible\.io/js/'
+
+[[plugin]]
+name = "Fathom"
+category = "Analytics"
+description = "Fathom Analytics."
+website = "https://usefathom.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)cdn\.usefathom\.com/'
+
+[[plugin]]
+name = "Hotjar"
+category = "Analytics"
+description = "Hotjar."
+website = "https://www.hotjar.com/"
+[[plugin.match]]
+in = "body"
+regex = 'static\.hotjar\.com/c/hotjar-'
+[[plugin.match]]
+in = "body"
+regex = '\bhjid\s*:\s*(\d+)'
+string = "$1"
+
+[[plugin]]
+name = "Facebook-Pixel"
+category = "Marketing"
+description = "Meta (Facebook) Pixel."
+website = "https://www.facebook.com/business/tools/meta-pixel"
+[[plugin.match]]
+in = "body"
+regex = 'connect\.facebook\.net/[\w_]+/fbevents\.js'
+[[plugin.match]]
+in = "body"
+regex = '''fbq\(\s*['"]init['"]\s*,\s*['"](\d+)'''
+string = "$1"
+
+[[plugin]]
+name = "Segment"
+category = "Analytics"
+description = "Segment."
+website = "https://segment.com/"
+[[plugin.match]]
+in = "body"
+regex = 'cdn\.segment\.com/analytics\.js/'
+
+[[plugin]]
+name = "Mixpanel"
+category = "Analytics"
+description = "Mixpanel."
+website = "https://mixpanel.com/"
+[[plugin.match]]
+in = "body"
+regex = 'cdn\.mxpnl\.com/libs/mixpanel|\bmixpanel\.init\('
+
+[[plugin]]
+name = "Heap"
+category = "Analytics"
+description = "Heap."
+website = "https://www.heap.io/"
+[[plugin.match]]
+in = "body"
+regex = 'cdn\.heapanalytics\.com/|\bheap\.load\('
+
+[[plugin]]
+name = "Amplitude"
+category = "Analytics"
+description = "Amplitude."
+website = "https://amplitude.com/"
+[[plugin.match]]
+in = "body"
+regex = 'cdn\.amplitude\.com/'
+
+[[plugin]]
+name = "Microsoft-Clarity"
+category = "Analytics"
+description = "Microsoft Clarity."
+website = "https://clarity.microsoft.com/"
+[[plugin.match]]
+in = "body"
+regex = 'www\.clarity\.ms/tag/'
+
+[[plugin]]
+name = "Yandex-Metrica"
+category = "Analytics"
+description = "Yandex Metrica."
+website = "https://metrica.yandex.com/"
+[[plugin.match]]
+in = "body"
+regex = 'mc\.yandex\.ru/metrika/'
+
+[[plugin]]
+name = "Cloudflare-Web-Analytics"
+category = "Analytics"
+description = "Cloudflare Web Analytics."
+website = "https://www.cloudflare.com/web-analytics/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)static\.cloudflareinsights\.com/beacon'
+
+[[plugin]]
+name = "Simple-Analytics"
+category = "Analytics"
+description = "Simple Analytics."
+website = "https://www.simpleanalytics.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)scripts\.simpleanalyticscdn\.com/'
+
+[[plugin]]
+name = "HubSpot"
+category = "Marketing"
+description = "HubSpot tracking code, with the portal ID."
+website = "https://www.hubspot.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)js\.hs-scripts\.com/(\d+)\.js'
+string = "$1"
+
+[[plugin]]
+name = "LinkedIn-Insight-Tag"
+category = "Marketing"
+description = "LinkedIn Insight Tag."
+website = "https://business.linkedin.com/marketing-solutions/insight-tag"
+[[plugin.match]]
+in = "body"
+regex = 'snap\.licdn\.com/li\.lms-analytics/'
+
+[[plugin]]
+name = "Google-AdSense"
+category = "Advertising"
+description = "Google AdSense."
+website = "https://adsense.google.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)pagead2\.googlesyndication\.com/'
+
+[[plugin]]
+name = "Optimizely"
+category = "A/B testing"
+description = "Optimizely Web Experimentation."
+website = "https://www.optimizely.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)cdn\.optimizely\.com/js/(\d+)\.js'
+string = "$1"
+
+[[plugin]]
+name = "Intercom"
+category = "Live chat"
+description = "Intercom messenger."
+website = "https://www.intercom.com/"
+[[plugin.match]]
+in = "body"
+regex = 'widget\.intercom\.io/widget/|js\.intercomcdn\.com/'
+
+[[plugin]]
+name = "Zendesk"
+category = "Live chat"
+description = "Zendesk widget."
+website = "https://www.zendesk.com/"
+[[plugin.match]]
+in = "body"
+regex = 'static\.zdassets\.com/'
+
+[[plugin]]
+name = "Drift"
+category = "Live chat"
+description = "Drift chat."
+website = "https://www.salesloft.com/platform/drift"
+[[plugin.match]]
+in = "body"
+regex = 'js\.driftt\.com/'
+
+[[plugin]]
+name = "Crisp"
+category = "Live chat"
+description = "Crisp chat."
+website = "https://crisp.chat/"
+[[plugin.match]]
+in = "body"
+regex = 'client\.crisp\.chat/'
+
+[[plugin]]
+name = "Tawk.to"
+category = "Live chat"
+description = "tawk.to chat."
+website = "https://www.tawk.to/"
+[[plugin.match]]
+in = "body"
+regex = 'embed\.tawk\.to/'
+
+[[plugin]]
+name = "New-Relic"
+category = "Monitoring"
+description = "New Relic browser agent."
+website = "https://newrelic.com/"
+[[plugin.match]]
+in = "body"
+regex = 'js-agent\.newrelic\.com/|\bNREUM\b'
+
+[[plugin]]
+name = "Sentry"
+category = "Monitoring"
+description = "Sentry browser SDK."
+website = "https://sentry.io/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)browser\.sentry-cdn\.com/(\d+\.\d+\.\d+)/'
+version = "$1"
+[[plugin.match]]
+in = "script"
+regex = '(?i)js\.sentry-cdn\.com/'
+
+[[plugin]]
+name = "Datadog-RUM"
+category = "Monitoring"
+description = "Datadog Real User Monitoring."
+website = "https://www.datadoghq.com/product/real-user-monitoring/"
+[[plugin.match]]
+in = "body"
+regex = 'datadoghq-browser-agent\.com/'
+
+[[plugin]]
+name = "reCAPTCHA"
+category = "Captcha"
+description = "Google reCAPTCHA."
+website = "https://www.google.com/recaptcha/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)(?:google\.com|recaptcha\.net)/recaptcha/(?:api|enterprise)\.js'
+
+[[plugin]]
+name = "hCaptcha"
+category = "Captcha"
+description = "hCaptcha."
+website = "https://www.hcaptcha.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)(?:js\.)?hcaptcha\.com/1/api\.js'
+
+[[plugin]]
+name = "Cloudflare-Turnstile"
+category = "Captcha"
+description = "Cloudflare Turnstile."
+website = "https://www.cloudflare.com/products/turnstile/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)challenges\.cloudflare\.com/turnstile/'
+
+[[plugin]]
+name = "Stripe"
+category = "Payments"
+description = "Stripe.js."
+website = "https://stripe.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)js\.stripe\.com/v(\d+)'
+string = "v$1"
+
+[[plugin]]
+name = "PayPal"
+category = "Payments"
+description = "PayPal checkout SDK."
+website = "https://www.paypal.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)paypal\.com/sdk/js|paypalobjects\.com/api/checkout'
+
+[[plugin]]
+name = "Cookiebot"
+category = "Cookie consent"
+description = "Cookiebot consent banner."
+website = "https://www.cookiebot.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)consent\.cookiebot\.com/'
+
+[[plugin]]
+name = "OneTrust"
+category = "Cookie consent"
+description = "OneTrust cookie consent."
+website = "https://www.onetrust.com/"
+[[plugin.match]]
+in = "script"
+regex = '(?i)cdn\.cookielaw\.org/|optanon\.blob\.core\.windows\.net/'
