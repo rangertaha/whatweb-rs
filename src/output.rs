@@ -58,7 +58,7 @@ fn with_ip(p: &PageResult) -> Vec<Detection> {
             certainty: 100,
             implied: false,
         });
-        all.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+        all.sort_by_key(|a| a.name.to_lowercase());
     }
     all
 }
