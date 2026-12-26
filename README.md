@@ -1,14 +1,12 @@
 # whatweb-rs
 
 [![Build](https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/whatweb-rs/coverage.json)](https://rangertaha.github.io/whatweb-rs/)
-[![Release](https://img.shields.io/github/v/release/rangertaha/whatweb-rs)](https://github.com/rangertaha/whatweb-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/whatweb-rs.svg)](https://crates.io/crates/whatweb-rs)
-[![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/whatweb-rs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/whatweb-rs/status.svg)](https://deps.rs/repo/github/rangertaha/whatweb-rs)
-[![Downloads](https://img.shields.io/github/downloads/rangertaha/whatweb-rs/total)](https://github.com/rangertaha/whatweb-rs/releases)
+[![Downloads](https://img.shields.io/crates/d/whatweb-rs.svg)](https://crates.io/crates/whatweb-rs)
 [![Stars](https://img.shields.io/github/stars/rangertaha/whatweb-rs)](https://github.com/rangertaha/whatweb-rs/stargazers)
 
 A web technology fingerprinter in the spirit of WhatWeb, written in Rust.
@@ -49,6 +47,14 @@ scan sites you own or are allowed to test.
 
 ## Installation
 
+From crates.io:
+
+```bash
+cargo install whatweb-rs
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/whatweb-rs/releases) page. All of
 them hold a static binary, so they install on any distribution release.
@@ -60,12 +66,6 @@ own from.
 sudo dpkg -i whatweb-rs_0.1.0-1_amd64.deb      # or _arm64.deb
 # or
 sudo rpm -i whatweb-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
-```
-
-From crates.io:
-
-```bash
-cargo install whatweb-rs
 ```
 
 From source:
