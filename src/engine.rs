@@ -425,7 +425,7 @@ pub fn evaluate(rules: &RuleSet, ev: &Evidence<'_>) -> Vec<Detection> {
         }
         i += 1;
     }
-    found.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    found.sort_by_key(|a| a.name.to_lowercase());
     found
 }
 
@@ -447,7 +447,7 @@ pub fn merge(a: Vec<Detection>, b: Vec<Detection>) -> Vec<Detection> {
             None => out.push(d),
         }
     }
-    out.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    out.sort_by_key(|a| a.name.to_lowercase());
     out
 }
 
