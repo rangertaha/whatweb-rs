@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/whatweb-rs/actions/workflows/release.yml)
 [![Release](https://img.shields.io/github/v/release/rangertaha/whatweb-rs)](https://github.com/rangertaha/whatweb-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/whatweb-rs.svg)](https://crates.io/crates/whatweb-rs)
-[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/whatweb-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/whatweb-rs/status.svg)](https://deps.rs/repo/github/rangertaha/whatweb-rs)
@@ -317,10 +317,10 @@ Other differences:
 
 ## Documentation
 
-The docs site at https://rangertaha.github.io/whatweb-rs/ goes live once
-Pages publishes from a version tag. The library API (rule loading, the
+The docs site is at
+https://rangertaha.github.io/whatweb-rs/. The library API (rule loading, the
 matching engine and the scanner) is documented on
-[docs.rs](https://docs.rs/whatweb-rs) once the crate is published. See
+[docs.rs](https://docs.rs/whatweb-rs). See
 also [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
 the [CHANGELOG](CHANGELOG.md).
 
